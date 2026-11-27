@@ -35,3 +35,18 @@ export const findModelByModality = (
 	}
 	return config.models.find((model) => model.modalities?.includes(modality));
 };
+
+/**
+ * 按照多模态能力查找下一个模型
+ */
+export const findNextModelByModality = (current: Model) => {
+	const modalities = current.modalities ?? ["text"];
+	const i = config.models.indexOf(current);
+	for (let j = i + 1; j < config.models.length; j++) {
+		const next = config.models[j];
+		const isMatch = modalities.every((modality) => next?.modalities?.includes(modality));
+		if (isMatch) {
+			return next;
+		}
+	}
+};

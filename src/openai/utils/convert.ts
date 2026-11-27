@@ -1,11 +1,7 @@
-import { readFile } from "node:fs/promises";
-import type { ContentPart, Message } from "@nickyzj2023/ai";
-import { createXMLText, logger, to } from "@nickyzj2023/utils";
 import { checkUrlType, compressImage } from "@/common/util.js";
 import {
 	checkSameFileName,
-	uploadToWebdav,
-	WEBDAV_LOCAL_BASE,
+	uploadToWebdav
 } from "@/common/webdav.js";
 import {
 	type ForwardMessageEvent,
@@ -24,6 +20,9 @@ import {
 	getRecord,
 } from "@/onebot/utils/http.js";
 import { modelRef } from "@/openai/utils/model.js";
+import type { ContentPart, Message } from "@nickyzj2023/ai";
+import { createXMLText, logger, to } from "@nickyzj2023/utils";
+import { readFile } from "node:fs/promises";
 import { visionToText } from "./generate-content.js";
 
 /** 构造 OpenAI API 消息对象 */
@@ -300,9 +299,9 @@ export const onebotToOpenAI = async (
 				type === "base64" || type === "remote"
 					? [urlToContentPart(item)]
 					: createXMLText("image", item, {
-							sender_id: userId,
-							sender_name: nickname,
-						});
+						sender_id: userId,
+						sender_name: nickname,
+					});
 			return contentToMessage(content);
 		}),
 		// 视频消息
@@ -312,9 +311,9 @@ export const onebotToOpenAI = async (
 				type === "base64" || type === "remote"
 					? [urlToContentPart(item, { type: "video" })]
 					: createXMLText("video", item, {
-							sender_id: userId,
-							sender_name: nickname,
-						});
+						sender_id: userId,
+						sender_name: nickname,
+					});
 			return contentToMessage(content);
 		}),
 		// 音频消息
@@ -324,21 +323,21 @@ export const onebotToOpenAI = async (
 				type === "base64" || type === "remote"
 					? [urlToContentPart(item, { type: "audio", format: "wav" })]
 					: createXMLText("audio", item, {
-							sender_id: userId,
-							sender_name: nickname,
-						});
+						sender_id: userId,
+						sender_name: nickname,
+					});
 			return contentToMessage(content);
 		}),
 		// 文本消息
 		bodyItems.length > 0 &&
-			contentToMessage(
-				buildMessageXML({
-					userId,
-					nickname,
-					body: bodyItems.join("\n").trim(),
-					isQuoted,
-					mentionedUserIds,
-				}),
-			),
+		contentToMessage(
+			buildMessageXML({
+				userId,
+				nickname,
+				body: bodyItems.join("\n").trim(),
+				isQuoted,
+				mentionedUserIds,
+			}),
+		),
 	].filter(Boolean) as Message[];
 };

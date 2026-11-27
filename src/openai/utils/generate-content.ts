@@ -9,7 +9,7 @@ import { compactStr, createXMLText, logger } from "@nickyzj2023/utils";
 import { checkUrlType, normalizeText } from "@/common/util.js";
 import config from "@/config.js";
 import { openaiTools } from "@/openai/tools/index.js";
-import { findModelByModality, modelRef } from "@/openai/utils/model.js";
+import { findModelByModality, findNextModelByModality, modelRef } from "@/openai/utils/model.js";
 import { IDENTITY_ANCHOR, VISION_UNDERSTANDING_PROMPT } from "./constants.js";
 import { contentToMessage, urlToContentPart } from "./convert.js";
 
@@ -31,7 +31,7 @@ export const generateContent = async (
 		) => void | Promise<void>;
 	},
 ) => {
-	const {
+	let {
 		model = modelRef.current,
 		beforeToolCall,
 		afterToolResult,
@@ -63,32 +63,39 @@ export const generateContent = async (
 	let usage: Usage | undefined;
 	let turn = 1;
 	let pass = false;
-	while (!pass) {
+	retry: while (!pass) {
 		for await (const e of runAgent(model, messages, {
 			stream: false,
 			tools: openaiTools,
 		})) {
 			switch (e.type) {
-				case "tool_call":
+				case "tool_call": {
 					await beforeToolCall?.(e);
 					logger(`调用工具：${e.name}`, e.args);
 					break;
-				case "tool_result":
+				}
+				case "tool_result": {
 					await afterToolResult?.(e, { turn });
-					logger(
-						`工具结果：${e.name}`,
-						compactStr(e.result, { maxLength: 300, truncateMiddle: true }),
-					);
+					logger(`工具结果：${e.name}`, compactStr(e.result, { maxLength: 300, truncateMiddle: true }));
 					break;
-				case "done":
+				}
+				case "done": {
 					reasoning = e.reasoning ?? "";
 					content = e.content;
 					usage = e.usage;
 					turn++;
 					break;
-				case "error":
-					content = `模型处理异常：${e.message}`;
-					break;
+				}
+				case "error": {
+					// 在config.json里轮换相同模态的模型，然后重试
+					const fallbackModel = findNextModelByModality(model);
+					if (fallbackModel) {
+						model = fallbackModel;
+						continue retry;
+					}
+					// 实在没招了才抛异常
+					throw new Error(e.message);
+				}
 			}
 		}
 
