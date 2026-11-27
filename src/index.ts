@@ -8,6 +8,7 @@ import {
 import { safeParse } from "valibot";
 import { startBiliLiveTimer } from "./common/bililive.js";
 import { createApp, serve } from "./common/http-server.js";
+import { setupSystemProxy } from "./common/system-proxy.js";
 import config from "./config.js";
 import {
 	afterToolResult,
@@ -26,6 +27,8 @@ import { contentToMessage, onebotToOpenAI } from "./openai/utils/convert.js";
 import { generateContent } from "./openai/utils/generate-content.js";
 import { injectMemory } from "./openai/utils/memory.js";
 import { loadMessages, saveMessages } from "./openai/utils/messages.js";
+
+setupSystemProxy();
 
 const checkRequiredConfig = () => {
 	if (!config.bot.selfId) {
