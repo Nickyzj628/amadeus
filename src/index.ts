@@ -3,13 +3,13 @@ import {
 	createXMLText,
 	extractErrorMessage,
 	logger,
+	setupSystemProxy,
 	to,
 } from "@nickyzj2023/utils";
 import { safeParse } from "valibot";
 import { startBiliLiveTimer } from "./common/bililive.js";
 import config from "./common/config.js";
 import { createApp, serve } from "./common/http-server.js";
-import { setupSystemProxy } from "./common/system-proxy.js";
 import {
 	afterToolResult,
 	beforeLLM,

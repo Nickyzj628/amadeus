@@ -9,16 +9,15 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@nickyzj2023/ai": "^1.4.4",
-    "@nickyzj2023/utils": "^1.0.95",
+    "@nickyzj2023/ai": "^1.7.6",
+    "@nickyzj2023/utils": "^1.1.0",
     "sharp": "^0.35.5",
-    "undici": "^8.13.1",
     "valibot": "^1.5.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.4",
+    "@types/node": "^26.6.11",
     "@valibot/to-json-schema": "^1.8.0",
-    "tsdown": "^0.22.14",
+    "tsdown": "^0.23.7",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
