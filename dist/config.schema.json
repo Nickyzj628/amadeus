@@ -248,7 +248,5 @@
 		"etc"
 	],
 	"additionalProperties": false,
-	"$schema": "http://json-schema.org/draft-07/schema#",
-	"title": "amadeus配置",
-	"description": "QQ群聊机器人amadeus的配置文件"
+	"$schema": "http://json-schema.org/draft-07/schema#"
 }

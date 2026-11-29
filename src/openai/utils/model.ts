@@ -1,5 +1,5 @@
 import type { Model } from "@nickyzj2023/ai";
-import config from "@/config.js";
+import config from "@/common/config.js";
 
 /** 当前使用的模型 */
 export const modelRef = {

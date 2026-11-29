@@ -1,8 +1,8 @@
+import { formatIssues } from "@/common/schemas/index.js";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { safeParse } from "valibot";
-import { formatIssues } from "@/common/schemas/index.js";
-import { type Config, ConfigSchema } from "./config-schema.js";
+import { type Config, ConfigSchema } from "./schemas/config.js";
 
 // 配置跟构建产物放一起，run.bat在仓库根启动，所以固定从dist里拿
 const CONFIG_PATH = resolve("dist/config.json");
@@ -36,5 +36,4 @@ const loadConfig = (): Config => {
 	return validation.output;
 };
 
-const config = loadConfig();
-export default config;
+export default loadConfig();

@@ -5,10 +5,8 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsx scripts/build.ts",
-    "schema": "tsx scripts/generate-config-schema.ts",
     "start": "node dist/index.mjs",
-    "typecheck": "tsc --noEmit",
-    "check": "pnpm typecheck"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@nickyzj2023/ai": "^1.4.4",

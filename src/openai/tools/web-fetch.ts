@@ -1,7 +1,7 @@
 import { defineTool } from "@nickyzj2023/ai";
 import { fetcher, to } from "@nickyzj2023/utils";
 import { object, safeParse, string } from "valibot";
-import config from "@/config.js";
+import config from "@/common/config.js";
 
 const ResponseSchema = object({
 	/** 页面标题，缺失时为空字符串 */

@@ -1,7 +1,7 @@
 import type { Message } from "@nickyzj2023/ai";
 import { createXMLText, logger } from "@nickyzj2023/utils";
 import { loadJSON, saveJSON } from "@/common/db.js";
-import config from "@/config.js";
+import config from "@/common/config.js";
 import { SYSTEM_PROMPT } from "./constants.js";
 import { modelRef } from "./model.js";
 

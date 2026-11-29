@@ -1,6 +1,6 @@
 import { fetcher } from "@nickyzj2023/utils";
 import { safeParse } from "valibot";
-import config from "@/config.js";
+import config from "@/common/config.js";
 import {
 	GetForwardMessageResponseSchema,
 	GetGroupFileUrlResponseSchema,

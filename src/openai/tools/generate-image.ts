@@ -1,7 +1,7 @@
 import { defineTool } from "@nickyzj2023/ai";
 import { fetcher, logger, to } from "@nickyzj2023/utils";
 import { array, number, object, optional, safeParse, string } from "valibot";
-import config from "@/config.js";
+import config from "@/common/config.js";
 import { sendGroupMessage } from "@/onebot/utils/http.js";
 import { urlToImageSegment } from "@/onebot/utils/segment.js";
 

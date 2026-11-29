@@ -2,7 +2,7 @@ import { estimateTextTokens } from "@nickyzj2023/ai";
 import { loadMCPTools } from "@nickyzj2023/ai/mcp";
 import { getWeather } from "@nickyzj2023/ai/tools";
 import { isObject, logger } from "@nickyzj2023/utils";
-import config from "@/config.js";
+import config from "@/common/config.js";
 import changeModel from "./change-model.js";
 import decodeAbbr from "./decode-abbr.js";
 import deleteMemory from "./delete-memory.js";

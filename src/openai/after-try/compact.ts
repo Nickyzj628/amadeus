@@ -1,6 +1,6 @@
 import { compact, type Message } from "@nickyzj2023/ai";
 import { extractXmlTagContent, logger } from "@nickyzj2023/utils";
-import config from "@/config.js";
+import config from "@/common/config.js";
 import { SUMMARIZE_PROMPT } from "../utils/constants.js";
 import { modelRef } from "../utils/model.js";
 

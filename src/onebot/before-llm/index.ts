@@ -1,7 +1,7 @@
 import type { AgentEvent } from "@nickyzj2023/ai";
 import type { ToolCallEvent, ToolResultEvent } from "@nickyzj2023/ai/agent";
 import { createXMLText } from "@nickyzj2023/utils";
-import config from "@/config.js";
+import config from "@/common/config.js";
 import type { GroupMessageEvent, Segment } from "@/onebot/schemas/http-post.js";
 import {
 	resolveBiliLink,

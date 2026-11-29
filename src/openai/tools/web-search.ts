@@ -9,7 +9,7 @@ import {
 	safeParse,
 	string,
 } from "valibot";
-import config from "@/config.js";
+import config from "@/common/config.js";
 
 const ResponseSchema = object({
 	results: array(

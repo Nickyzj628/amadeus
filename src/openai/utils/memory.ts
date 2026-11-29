@@ -8,7 +8,7 @@ import {
 } from "@nickyzj2023/utils";
 import { loadJSON, saveJSON } from "@/common/db.js";
 import { generateUUID } from "@/common/util.js";
-import config from "@/config.js";
+import config from "@/common/config.js";
 import deleteMemoryTool from "../tools/delete-memory.js";
 import saveMemoryTool from "../tools/save-memory.js";
 import skipReply from "../tools/skip-reply.js";

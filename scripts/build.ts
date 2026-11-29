@@ -1,30 +1,45 @@
-import { execSync } from "node:child_process";
-import { copyFileSync, existsSync, rmSync } from "node:fs";
-import { resolve } from "node:path";
+// ================================
+// 手动构建产物，在tsdown前后做了一些微小的工作
+// ================================
 
-// dist会被清空，先把用户配置挪出来，构建完再塞回去
+import { toJsonSchema } from "@valibot/to-json-schema";
+import { execSync } from "node:child_process";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { ConfigSchema } from "../src/common/schemas/config.js";
+
 const CONFIG_PATH = resolve("dist/config.json");
 const BACKUP_PATH = resolve(".config.json.bak");
+const SCHEMA_PATH = resolve("dist/config.schema.json");
 
-// 上次构建如果中途挂了，旧备份先清掉，别拿它覆盖新配置
+const hasConfig = existsSync(CONFIG_PATH);
+
+// --- tsdown前：备份config.json ---
 if (existsSync(BACKUP_PATH)) {
 	rmSync(BACKUP_PATH);
 }
-
-const hasConfig = existsSync(CONFIG_PATH);
 if (hasConfig) {
 	copyFileSync(CONFIG_PATH, BACKUP_PATH);
 }
 
+// --- tsdown ---
 try {
 	execSync("tsdown", { stdio: "inherit" });
 } finally {
-	// 构建失败也得把配置放回去，不然下次启动就找不到文件了
 	if (hasConfig && existsSync(BACKUP_PATH)) {
 		copyFileSync(BACKUP_PATH, CONFIG_PATH);
 		rmSync(BACKUP_PATH);
 	}
 }
 
-// schema最后生成，免得被tsdown的clean冲掉
-execSync("tsx scripts/generate-config-schema.ts", { stdio: "inherit" });
+// --- tsdown后：生成schema ---
+const jsonSchema = toJsonSchema(ConfigSchema);
+
+mkdirSync(dirname(SCHEMA_PATH), { recursive: true });
+writeFileSync(SCHEMA_PATH, `${JSON.stringify(jsonSchema, null, "\t")}\n`);
+
+if (hasConfig) {
+	const config = JSON.parse(readFileSync(CONFIG_PATH, "utf-8"));
+	config.$schema = "./config.schema.json";
+	writeFileSync(CONFIG_PATH, `${JSON.stringify(config, null, "\t")}\n`);
+}

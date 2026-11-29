@@ -25,4 +25,4 @@ QQ群聊机器人，TypeScript+ESM单入口`src/index.ts`，没有测试套件�
 - `src/common/http-server.ts`是手写的Hono子集，只支持精确路径和get/post/put/delete，别按完整框架去扩展
 - `src/config-schema.ts`是配置校验唯一来源：顶层及`bot`/`etc`/`apiKeys`用`strictObject`，多写字段会启动报错；`models`和MCP服务用`looseObject`透传自定义请求体字段
 - `src/common/webdav.ts`里的WebDAV地址和本地路径是作者私有硬编码，别当通用配置改写
-- 无`test`脚本，也无lint/formatter：`pnpm check`和`pnpm typecheck`都跑`tsc --noEmit`（当前通过），`pnpm build`可兜住解析和打包错误
+- 无`test`脚本，也无lint/formatter：只用`pnpm typecheck`跑`tsc --noEmit`，`pnpm build`可兜住解析和打包错误

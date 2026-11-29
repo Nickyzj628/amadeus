@@ -7,7 +7,7 @@ import {
 import type { ToolCallEvent, ToolResultEvent } from "@nickyzj2023/ai/agent";
 import { compactStr, createXMLText, logger } from "@nickyzj2023/utils";
 import { checkUrlType, normalizeText } from "@/common/util.js";
-import config from "@/config.js";
+import config from "@/common/config.js";
 import { openaiTools } from "@/openai/tools/index.js";
 import { findModelByModality, findNextModelByModality, modelRef } from "@/openai/utils/model.js";
 import { IDENTITY_ANCHOR, VISION_UNDERSTANDING_PROMPT } from "./constants.js";

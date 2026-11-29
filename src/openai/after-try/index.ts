@@ -1,6 +1,6 @@
 import { compact, type Message, type Usage } from "@nickyzj2023/ai";
 import { to } from "@nickyzj2023/utils";
-import config from "@/config.js";
+import config from "@/common/config.js";
 import type { GroupMessageEvent } from "@/onebot/schemas/http-post.js";
 import { SUMMARIZE_PROMPT } from "../utils/constants.js";
 import { collectMemories, deleteInjectedMemory } from "../utils/memory.js";

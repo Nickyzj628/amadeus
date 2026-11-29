@@ -17,7 +17,7 @@ import {
 	union,
 } from "valibot";
 import { normalizeText } from "@/common/util.js";
-import config from "@/config.js";
+import config from "@/common/config.js";
 
 /**
  * 纯文本消息段
