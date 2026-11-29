@@ -3,9 +3,9 @@ import {
 	createXMLText,
 	extractErrorMessage,
 	logger,
-	setupSystemProxy,
 	to,
 } from "@nickyzj2023/utils";
+import { setupSystemProxy } from "@nickyzj2023/utils/node";
 import { safeParse } from "valibot";
 import { startBiliLiveTimer } from "./common/bililive.js";
 import config from "./common/config.js";

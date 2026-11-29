@@ -1,8 +1,10 @@
-import type { AgentEvent } from "@nickyzj2023/ai";
-import type { ToolCallEvent, ToolResultEvent } from "@nickyzj2023/ai/agent";
-import { createXMLText } from "@nickyzj2023/utils";
 import config from "@/common/config.js";
 import type { GroupMessageEvent, Segment } from "@/onebot/schemas/http-post.js";
+import type {
+	ToolCallEvent,
+	ToolResultEvent
+} from "@nickyzj2023/ai";
+import { createXMLText } from "@nickyzj2023/utils";
 import {
 	resolveBiliLink,
 	roomInfoToSegments,
@@ -28,7 +30,7 @@ export const beforeLLM = async (e: GroupMessageEvent): Promise<Segment[]> => {
 
 		// ...扩展出更多功能
 		//
-	} catch {}
+	} catch { }
 
 	return [];
 };
@@ -48,7 +50,7 @@ export const beforeToolCall = async (
 			_args.groupId = e.group_id;
 			tce.args = JSON.stringify(_args);
 		}
-	} catch {}
+	} catch { }
 };
 
 /**
