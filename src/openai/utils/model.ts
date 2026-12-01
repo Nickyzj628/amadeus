@@ -41,10 +41,16 @@ export const findModelByModality = (
  */
 export const findNextModelByModality = (current: Model) => {
 	const modalities = current.modalities ?? ["text"];
-	const i = config.models.indexOf(current);
+
+	let i = config.models.indexOf(current);
+	// 从头开始轮换模型
+	if (i === config.models.length - 1) {
+		i = -1;
+	}
+
 	for (let j = i + 1; j < config.models.length; j++) {
 		const next = config.models[j];
-		const isMatch = modalities.every((modality) => next?.modalities?.includes(modality));
+		const isMatch = next && modalities.every((modality) => next.modalities?.includes(modality));
 		if (isMatch) {
 			return next;
 		}
