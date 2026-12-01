@@ -46,4 +46,4 @@ pnpm-workspace.yaml
 pnpm-lock.yaml
 
 data
-.vscode
+test.ts

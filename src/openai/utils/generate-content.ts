@@ -30,12 +30,15 @@ export const generateContent = async (
 			e: ToolResultEvent,
 			options: { turn: number },
 		) => void | Promise<void>;
+		/** 限制模型回复行数，默认4 */
+		lineCountLimit?: number;
 	},
 ) => {
 	let {
 		model = modelRef.current,
 		beforeToolCall,
 		afterToolResult,
+		lineCountLimit = 4,
 	} = options ?? {};
 	if (!model) {
 		throw new Error("当前没有可用的模型，请完善配置文件");
@@ -104,7 +107,7 @@ export const generateContent = async (
 
 		// 检查回复内容有几行
 		const lineCount = content.split(/\n+/).filter(Boolean).length;
-		if (lineCount > 4) {
+		if (lineCount > lineCountLimit) {
 			messages.push(
 				contentToMessage(
 					createXMLText(
@@ -157,7 +160,7 @@ export const visionToText = async (
 				{ type: "text", text: VISION_UNDERSTANDING_PROMPT },
 			]),
 		],
-		{ model: visionModel },
+		{ model: visionModel, lineCountLimit: Infinity },
 	);
 	return content;
 };
