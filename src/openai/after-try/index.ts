@@ -1,7 +1,7 @@
-import { compact, type Message, type Usage } from "@nickyzj2023/ai";
-import { to } from "@nickyzj2023/utils";
 import config from "@/common/config.js";
 import type { GroupMessageEvent } from "@/onebot/schemas/http-post.js";
+import { compact, type Message, type Usage } from "@nickyzj2023/ai";
+import { to } from "@nickyzj2023/utils";
 import { SUMMARIZE_PROMPT } from "../utils/constants.js";
 import { collectMemories, deleteInjectedMemory } from "../utils/memory.js";
 import { modelRef } from "../utils/model.js";
@@ -26,9 +26,8 @@ export const afterTry = async (
 		deleteInjectedMemory(messages);
 	}
 
-	// collectMemories: 总结前，采集待总结消息中的记忆点
-
 	// 无论成败，都压缩N天前的消息
+	// collectMemories: 总结前，采集待总结消息中的记忆点
 	await to(summarizeNDay(messages, { beforeSummarize: collectMemories }));
 
 	// 无论成败，都调用@nickyzj2023/ai的通用压缩方案

@@ -1,8 +1,6 @@
+import { ensureAudioFormat } from "@/common/ffmpeg.js";
 import { checkUrlType, compressImage } from "@/common/util.js";
-import {
-	checkSameFileName,
-	uploadToWebdav
-} from "@/common/webdav.js";
+import { checkSameFileName, uploadToWebdav } from "@/common/webdav.js";
 import {
 	type ForwardMessageEvent,
 	isAtSegment,
@@ -14,15 +12,10 @@ import {
 	isVideoSegment,
 	type MinimalMessageEvent,
 } from "@/onebot/schemas/http-post.js";
-import {
-	getForwardMessage,
-	getMessage,
-	getRecord,
-} from "@/onebot/utils/http.js";
+import { getForwardMessage, getMessage, getRecord } from "@/onebot/utils/http.js";
 import { modelRef } from "@/openai/utils/model.js";
 import type { ContentPart, Message } from "@nickyzj2023/ai";
 import { createXMLText, logger, to } from "@nickyzj2023/utils";
-import { readFile } from "node:fs/promises";
 import { visionToText } from "./generate-content.js";
 
 /** 构造 OpenAI API 消息对象 */
@@ -62,12 +55,7 @@ export const urlToContentPart = (
 ) => {
 	const { type = "image", format = "wav" } = options ?? {};
 
-	const _type =
-		type === "image"
-			? "image_url"
-			: type === "video"
-				? "video_url"
-				: "input_audio";
+	const _type = type === "image" ? "image_url" : type === "video" ? "video_url" : "input_audio";
 
 	const contentPart: Record<string, any> = {
 		type: _type,
@@ -78,11 +66,9 @@ export const urlToContentPart = (
 
 	if (_type === "input_audio") {
 		contentPart[_type].format = format;
-		// 音频的 base64 应该放在 data 字段，而不是 url
-		if (checkUrlType(url) === "base64") {
-			delete contentPart[_type].url;
-			contentPart[_type].data = url.split("base64,").at(-1);
-		}
+		// 音频的base64/url都应该放到data字段，而不是url
+		delete contentPart[_type].url;
+		contentPart[_type].data = url.split("base64,").at(-1);
 	}
 
 	return contentPart as ContentPart;
@@ -104,7 +90,7 @@ export const buildMessageXML = (props: {
 					${createXMLText("body", props.body)}
 					${props.mentionedUserIds?.length ? createXMLText("mentioned_user_ids", props.mentionedUserIds.join(",")) : ""}
 					${createXMLText("time", new Date().toLocaleString())}`,
-	).replace(/[\t\n]+/g, m => [...new Set(m)].join(''));
+	).replace(/[\t\n]+/g, (m) => [...new Set(m)].join(""));
 };
 
 /**
@@ -172,7 +158,6 @@ export const onebotToOpenAI = async (
 		// 视频
 		else if (isVideoSegment(segment)) {
 			const { file: filename, url: tempUrl } = segment.data;
-			const ext = filename.slice(filename.lastIndexOf(".") + 1);
 			const fallbackItem = "（无法识别视频）";
 
 			// 1. 检查WebDav是否存在相同视频
@@ -188,20 +173,7 @@ export const onebotToOpenAI = async (
 				webdavUrl = url;
 			}
 
-			// 3. 将WebDav视频转为base64
-			// const [error2, base64Body] = await to(
-			// 	readFile(`${WEBDAV_LOCAL_BASE}/${filename}`).then((buf) =>
-			// 		buf.toString("base64"),
-			// 	),
-			// );
-			// if (error2) {
-			// 	logger(`读取视频文件失败：${error2.message}`);
-			// 	videoItems.push(fallbackItem);
-			// 	continue;
-			// }
-
-			// 4. 使用多模态单独翻译后的自然语言
-			// const base64 = `data:video/${ext};base64,${base64Body}`;
+			// 3. 使用多模态翻译后的视频描述
 			const [error3, text] = await to(visionToText(webdavUrl, "video"));
 			if (error3) {
 				logger(`视频翻译失败：${error3.message}`);
@@ -212,32 +184,44 @@ export const onebotToOpenAI = async (
 		}
 		// 音频
 		else if (isAudioSegment(segment)) {
-			const { file: filename } = segment.data;
+			let { file: filename } = segment.data;
 			const fallbackItem = "[无法识别音频]";
 
 			// 1. 读取音频
-			const [error, record] = await to(getRecord(filename));
+			const format = "wav";
+			const [error, record] = await to(getRecord(filename, format));
 			if (error) {
 				logger(`读取音频失败：${error.message}`);
 				audioItems.push(fallbackItem);
 				continue;
 			}
 
-			// 2. 将本地音频文件转为base64
-			const [error2, base64Body] = await to(
-				readFile(record.file).then((buf) => buf.toString("base64")),
-			);
+			// 2. 确保音频格式
+			const [error2] = await to(ensureAudioFormat(record, format));
 			if (error2) {
-				logger(`读取音频文件失败：${error2.message}`);
+				logger(`转换音频格式失败：${error2.message}`);
 				audioItems.push(fallbackItem);
 				continue;
 			}
+			filename = record.file_name;
 
-			// 3. 使用多模态单独翻译后的自然语言
-			const base64 = `data:audio/wav;base64,${base64Body}`;
-			const [error3, text] = await to(visionToText(base64, "audio"));
-			if (error3) {
-				logger(`音频翻译失败：${error3.message}`);
+			// 3. 检查WebDav是否存在相同音频
+			let webdavUrl = filename ? await checkSameFileName(filename) : "";
+			if (!webdavUrl) {
+				// 4. 上传到WebDav
+				const [error4, url] = await to(uploadToWebdav(record.file, { filename }));
+				if (error4) {
+					logger(`上传音频失败：${error4.message}`);
+					videoItems.push(fallbackItem);
+					continue;
+				}
+				webdavUrl = url;
+			}
+
+			// 5. 使用多模态翻译后的音频描述
+			const [error5, text] = await to(visionToText(webdavUrl, "audio"));
+			if (error5) {
+				logger(`音频翻译失败：${error5.message}`);
 				audioItems.push(fallbackItem);
 				continue;
 			}
@@ -299,9 +283,9 @@ export const onebotToOpenAI = async (
 				type === "base64" || type === "remote"
 					? [urlToContentPart(item)]
 					: createXMLText("image", item, {
-						sender_id: userId,
-						sender_name: nickname,
-					});
+							sender_id: userId,
+							sender_name: nickname,
+						});
 			return contentToMessage(content);
 		}),
 		// 视频消息
@@ -311,9 +295,9 @@ export const onebotToOpenAI = async (
 				type === "base64" || type === "remote"
 					? [urlToContentPart(item, { type: "video" })]
 					: createXMLText("video", item, {
-						sender_id: userId,
-						sender_name: nickname,
-					});
+							sender_id: userId,
+							sender_name: nickname,
+						});
 			return contentToMessage(content);
 		}),
 		// 音频消息
@@ -323,21 +307,21 @@ export const onebotToOpenAI = async (
 				type === "base64" || type === "remote"
 					? [urlToContentPart(item, { type: "audio", format: "wav" })]
 					: createXMLText("audio", item, {
-						sender_id: userId,
-						sender_name: nickname,
-					});
+							sender_id: userId,
+							sender_name: nickname,
+						});
 			return contentToMessage(content);
 		}),
 		// 文本消息
 		bodyItems.length > 0 &&
-		contentToMessage(
-			buildMessageXML({
-				userId,
-				nickname,
-				body: bodyItems.join("\n").trim(),
-				isQuoted,
-				mentionedUserIds,
-			}),
-		),
+			contentToMessage(
+				buildMessageXML({
+					userId,
+					nickname,
+					body: bodyItems.join("\n").trim(),
+					isQuoted,
+					mentionedUserIds,
+				}),
+			),
 	].filter(Boolean) as Message[];
 };

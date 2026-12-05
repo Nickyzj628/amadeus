@@ -3,6 +3,8 @@
 // @see https://github.com/botuniverse/onebot-11/blob/master/event/message.md
 // ================================
 
+import config from "@/common/config.js";
+import { normalizeText } from "@/common/util.js";
 import {
 	any,
 	array,
@@ -16,8 +18,6 @@ import {
 	transform,
 	union,
 } from "valibot";
-import { normalizeText } from "@/common/util.js";
-import config from "@/common/config.js";
 
 /**
  * 纯文本消息段
@@ -99,7 +99,7 @@ export const AudioSegmentSchema = object({
 		 * 本地文件路径
 		 * @example "C:\\Users\\Administrator\\Documents\\Tencent Files\\3696448148\\nt_qq\\nt_data\\Ptt\\2026-05\\Ori\\eb103aa19edc119800182322413b3c7c.amr"
 		 */
-		path: string(),
+		path: optional(string()),
 		/** 单位字节 */
 		file_size: optional(string()),
 	}),
@@ -139,9 +139,7 @@ export const ForwardSegmentSchema = object({
 	}),
 });
 export type ForwardSegment = InferOutput<typeof ForwardSegmentSchema>;
-export const isForwardSegment = (
-	segment?: Segment,
-): segment is ForwardSegment => {
+export const isForwardSegment = (segment?: Segment): segment is ForwardSegment => {
 	return segment?.type === "forward";
 };
 
@@ -170,9 +168,7 @@ export const MiniProgramSegmentSchema = object({
 	}),
 });
 export type MiniProgramSegment = InferOutput<typeof MiniProgramSegmentSchema>;
-export const isMiniProgramSegment = (
-	segment?: Segment,
-): segment is MiniProgramSegment => {
+export const isMiniProgramSegment = (segment?: Segment): segment is MiniProgramSegment => {
 	return segment?.type === "json";
 };
 

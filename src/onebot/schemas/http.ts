@@ -18,9 +18,7 @@ import { ForwardMessageEventSchema, GroupMessageEventSchema } from "./http-post.
 /**
  * 创建通用响应 Schema
  */
-const createResponseSchema = <TSchema extends GenericSchema>(
-	dataSchema: TSchema,
-) => {
+const createResponseSchema = <TSchema extends GenericSchema>(dataSchema: TSchema) => {
 	return object({
 		status: string(),
 		retcode: number(),
@@ -37,11 +35,8 @@ export const GetForwardMessageResponseSchema = createResponseSchema(
 		messages: array(ForwardMessageEventSchema),
 	}),
 );
-export type GetForwardMessageResponse = InferOutput<
-	typeof GetForwardMessageResponseSchema
->;
-export type ForwardMessage =
-	GetForwardMessageResponse["data"]["messages"][number];
+export type GetForwardMessageResponse = InferOutput<typeof GetForwardMessageResponseSchema>;
+export type ForwardMessage = GetForwardMessageResponse["data"]["messages"][number];
 
 /**
  * POST /get_group_msg_history 结果
@@ -51,9 +46,7 @@ export const GetMessageHistoryResponseSchema = createResponseSchema(
 		messages: array(GroupMessageEventSchema),
 	}),
 );
-export type GetMessageHistoryResponse = InferOutput<
-	typeof GetMessageHistoryResponseSchema
->;
+export type GetMessageHistoryResponse = InferOutput<typeof GetMessageHistoryResponseSchema>;
 
 /**
  * POST /get_msg 结果
@@ -71,17 +64,18 @@ export const GetGroupFileUrlResponseSchema = createResponseSchema(
 		url: string(),
 	}),
 );
-export type GetGroupFileUrlResponse = InferOutput<
-	typeof GetGroupFileUrlResponseSchema
->;
+export type GetGroupFileUrlResponse = InferOutput<typeof GetGroupFileUrlResponseSchema>;
 
 /**
  * POST /get_record 结果
  */
 export const GetRecordResponseSchema = createResponseSchema(
 	object({
+		/** 语音文件路径（QQ临时地址，建议存入本地） */
 		file: string(),
+		/** 语音文件大小 */
 		file_size: string(),
+		/** 语音文件名称 */
 		file_name: string(),
 	}),
 );

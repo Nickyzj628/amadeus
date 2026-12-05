@@ -1,6 +1,6 @@
-import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
 import { logger } from "@nickyzj2023/utils";
+import { readFile } from "node:fs/promises";
+import { basename, extname, resolve } from "node:path";
 import sharp from "sharp";
 
 /** 格式化数字为紧凑格式，例如 1000 显示为 1k */
@@ -139,8 +139,7 @@ export const compressImage = async (
 	const frames = metadata.pages ?? 1;
 	const isAnimated = frames > 1;
 	// 动图的metadata.height是全部帧堆叠的总高，要除以帧数才能还原出单帧高度
-	const frameHeight =
-		metadata.pageHeight ?? Math.round((metadata.height ?? 0) / frames);
+	const frameHeight = metadata.pageHeight ?? Math.round((metadata.height ?? 0) / frames);
 
 	let outputBuffer: Buffer;
 	let mime: string;
@@ -218,4 +217,15 @@ export const compressImage = async (
  */
 export const generateUUID = (needSafe = false) => {
 	return needSafe ? crypto.randomUUID() : Date.now().toString(36);
+};
+
+/**
+ * 剥离文件名及其后缀
+ * @param filename 文件名，如"test.wav"
+ * @returns ["test", "wav"]
+ */
+export const splitFilename = (filename: string) => {
+	const ext = extname(filename);
+	const base = basename(filename, ext);
+	return [base, ext.startsWith(".") ? ext.slice(1) : ext];
 };

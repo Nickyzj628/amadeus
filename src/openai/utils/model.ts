@@ -1,5 +1,5 @@
-import type { Model } from "@nickyzj2023/ai";
 import config from "@/common/config.js";
+import type { Model } from "@nickyzj2023/ai";
 
 /** 当前使用的模型 */
 export const modelRef = {
@@ -18,18 +18,14 @@ export const findModelByName = (keyword: string) => {
 
 	// 模糊匹配
 	const normalizedInput = keyword.toLowerCase().trim();
-	return config.models.find((model) =>
-		model.model?.toLowerCase().includes(normalizedInput),
-	);
+	return config.models.find((model) => model.model?.toLowerCase().includes(normalizedInput));
 };
 
 /**
  * 按照多模态能力查找模型
  * @remarks 如果当前使用的模型具有对应能力，则优先使用
  */
-export const findModelByModality = (
-	modality: NonNullable<Model["modalities"]>[number],
-) => {
+export const findModelByModality = (modality: NonNullable<Model["modalities"]>[number]) => {
 	if (modelRef.current.modalities?.includes(modality)) {
 		return modelRef.current;
 	}
@@ -50,7 +46,10 @@ export const findNextModelByModality = (current: Model) => {
 
 	for (let j = i + 1; j < config.models.length; j++) {
 		const next = config.models[j];
-		const isMatch = next && modalities.every((modality) => next.modalities?.includes(modality));
+		const isMatch =
+			next &&
+			next !== current &&
+			modalities.every((modality) => next.modalities?.includes(modality));
 		if (isMatch) {
 			return next;
 		}

@@ -20,19 +20,11 @@ import {
 /** 模型配置，字段和@nickyzj2023/ai的Model对齐 */
 // 放开未知键，自定义请求体（比如chat_template_kwargs）要原样带出去
 const ModelSchema = looseObject({
-	baseUrl: pipe(
-		string(),
-		description("OpenAI兼容接口地址，比如https://api.deepseek.com"),
-	),
+	baseUrl: pipe(string(), description("OpenAI兼容接口地址，比如https://api.deepseek.com")),
 	model: optional(
-		pipe(
-			string(),
-			description("模型名，不填会尝试用GET {baseUrl}/models返回的第一个模型"),
-		),
+		pipe(string(), description("模型名，不填会尝试用GET {baseUrl}/models返回的第一个模型")),
 	),
-	apiKey: optional(
-		pipe(string(), description("接口密钥，本地llama.cpp这类服务可以不填")),
-	),
+	apiKey: optional(pipe(string(), description("接口密钥，本地llama.cpp这类服务可以不填"))),
 	modalities: optional(
 		pipe(
 			array(picklist(["text", "image", "audio", "video"])),
@@ -40,12 +32,7 @@ const ModelSchema = looseObject({
 		),
 	),
 	context: optional(
-		pipe(
-			number(),
-			integer(),
-			minValue(1),
-			description("模型最大上下文，默认131072"),
-		),
+		pipe(number(), integer(), minValue(1), description("模型最大上下文，默认131072")),
 	),
 });
 
@@ -54,22 +41,15 @@ const McpServerSchema = looseObject({
 	type: pipe(picklist(["streamable_http", "sse"]), description("连接方式")),
 	url: pipe(string(), description("MCP服务地址")),
 	headers: optional(
-		pipe(
-			record(string(), unknown()),
-			description('请求头，比如{"x-api-key":"xxxxx"}'),
-		),
+		pipe(record(string(), unknown()), description('请求头，比如{"x-api-key":"xxxxx"}')),
 	),
-	ignoredToolNames: optional(
-		pipe(array(string()), description("不加载的工具名")),
-	),
+	ignoredToolNames: optional(pipe(array(string()), description("不加载的工具名"))),
 });
 
 /** 配置文件的完整结构 */
 // 顶层和固定字段用strictObject，拼错或多写能直接在启动时报出来
 export const ConfigSchema = strictObject({
-	$schema: optional(
-		pipe(string(), description("编辑器类型提示用的JSON Schema地址，不用改")),
-	),
+	$schema: optional(pipe(string(), description("编辑器类型提示用的JSON Schema地址，不用改"))),
 	bot: pipe(
 		strictObject({
 			selfId: pipe(string(), description('机器人QQ号，写字符串，比如"12345678"')),
@@ -111,10 +91,7 @@ export const ConfigSchema = strictObject({
 	brec: optional(
 		pipe(
 			strictObject({
-				uids: pipe(
-					array(number()),
-					description("要订阅哪些UP主的直播，填用户主页上的UID"),
-				),
+				uids: pipe(array(number()), description("要订阅哪些UP主的直播，填用户主页上的UID")),
 				groupIds: pipe(array(number()), description("要推送到哪些QQ群")),
 			}),
 			description("B站直播通知推送（可选）"),
@@ -134,10 +111,7 @@ export const ConfigSchema = strictObject({
 				maxValue(1),
 				description("未被@时的回复概率"),
 			),
-			safeWord: pipe(
-				string(),
-				description("安全词，消息里检测到时添加人设锚点，修正人设"),
-			),
+			safeWord: pipe(string(), description("安全词，消息里检测到时添加人设锚点，修正人设")),
 			ratioToCompactToolResult: pipe(
 				number(),
 				minValue(0),
@@ -187,6 +161,14 @@ export const ConfigSchema = strictObject({
 				integer(),
 				minValue(1),
 				description("确定回复前和模型的最大往返次数"),
+			),
+			ffmpegPath: optional(
+				pipe(
+					string(),
+					description(
+						"本地ffmpegAddon原生模块（.node）的路径，用于把amr等语音转成wav，不填则跳过转码",
+					),
+				),
 			),
 		}),
 		description("一些优化体验的杂项（建议默认）"),

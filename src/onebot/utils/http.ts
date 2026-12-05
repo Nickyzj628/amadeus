@@ -1,6 +1,5 @@
-import { fetcher } from "@nickyzj2023/utils";
-import { safeParse } from "valibot";
 import config from "@/common/config.js";
+import type { Segment } from "@/onebot/schemas/http-post.js";
 import {
 	GetForwardMessageResponseSchema,
 	GetGroupFileUrlResponseSchema,
@@ -8,7 +7,8 @@ import {
 	GetMessageResponseSchema,
 	GetRecordResponseSchema,
 } from "@/onebot/schemas/http.js";
-import type { Segment } from "@/onebot/schemas/http-post.js";
+import { fetcher } from "@nickyzj2023/utils";
+import { safeParse } from "valibot";
 
 const api = fetcher(`http://127.0.0.1:${config.bot.onebotHttpPort}`);
 
@@ -86,10 +86,10 @@ export const getFileUrl = async (groupId: number, fileId: string) => {
  * 获取消息语音详情
  * @see https://api.luckylillia.com/api-151571424
  */
-export const getRecord = async (file: string) => {
+export const getRecord = async (file: string, outFormat = "wav") => {
 	const response = await api.post("/get_record", {
 		file,
-		out_format: "wav",
+		out_format: outFormat,
 	});
 
 	const validation = safeParse(GetRecordResponseSchema, response);

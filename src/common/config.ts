@@ -4,7 +4,6 @@ import { resolve } from "node:path";
 import { safeParse } from "valibot";
 import { type Config, ConfigSchema } from "./schemas/config.js";
 
-// 配置跟构建产物放一起，run.bat在仓库根启动，所以固定从dist里拿
 const CONFIG_PATH = resolve("dist/config.json");
 
 const loadConfig = (): Config => {
@@ -28,12 +27,24 @@ const loadConfig = (): Config => {
 
 	const validation = safeParse(ConfigSchema, json);
 	if (!validation.success) {
-		throw new Error(
-			`config.json配置有误：\n${formatIssues(validation.issues)}`,
-		);
+		throw new Error(`config.json配置有误：\n${formatIssues(validation.issues)}`);
 	}
 
 	return validation.output;
 };
 
-export default loadConfig();
+const config = loadConfig();
+export default config;
+
+/**
+ * 校验必填配置
+ * @remarks 必填未填的会抛异常
+ */
+export const checkRequiredConfig = () => {
+	if (!config.bot.selfId) {
+		throw new Error("请在config.json中填写机器人QQ号（bot.selfId）");
+	}
+	if (!config.bot.onebotHttpPostPort) {
+		throw new Error("请在config.json中填写从协议端接收消息的端口号（bot.onebotHttpPostPort）");
+	}
+};
