@@ -26,7 +26,7 @@ export const openaiTools = [
 ];
 
 // 提供了特定平台的apikey时，启用特定工具
-if (config.apiKeys.deepseek) {
+if (config.apiKeys.tinyfish) {
 	openaiTools.push(webSearch, webFetch);
 }
 if (config.apiKeys.agnes) {

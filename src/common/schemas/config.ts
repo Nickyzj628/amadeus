@@ -79,8 +79,8 @@ export const ConfigSchema = strictObject({
 	),
 	apiKeys: pipe(
 		strictObject({
-			deepseek: optional(pipe(string(), description("DeepSeek的联网搜索工具"))),
-			agnes: optional(pipe(string(), description("Agnes的文生图服务"))),
+			tinyfish: optional(pipe(string(), description("TinyFish的免费联网搜索"))),
+			agnes: optional(pipe(string(), description("Agnes的免费文生图"))),
 		}),
 		description("一些工具要求提供的apikey（可选）"),
 	),
