@@ -89,6 +89,7 @@ app.post("/", async (c) => {
 
 			// 模型生成回复内容
 			const { content, ...rest } = await generateContent(messages, {
+				lineCountLimit: isAtSelf ? 4 : 1,
 				beforeToolCall: (tce) => beforeToolCall(e, tce),
 				afterToolResult: (tre, options) => afterToolResult(e, tre, options),
 			});

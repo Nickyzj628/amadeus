@@ -26,10 +26,7 @@ export const generateContent = async (
 		/** 模型发出工具调用请求后、调用工具前的回调函数，可用于篡改e.args */
 		beforeToolCall?: (e: ToolCallEvent) => void | Promise<void>;
 		/** 调用工具后的回调函数，可用于篡改e.result */
-		afterToolResult?: (
-			e: ToolResultEvent,
-			options: { turn: number },
-		) => void | Promise<void>;
+		afterToolResult?: (e: ToolResultEvent, options: { turn: number }) => void | Promise<void>;
 		/** 限制模型回复行数，默认4 */
 		lineCountLimit?: number;
 	},
@@ -45,9 +42,7 @@ export const generateContent = async (
 	}
 
 	// 如果最新的用户发言中存在安全词，则巩固人设
-	const userMessageIndex = messages.findLastIndex(
-		(message) => message.role === "user",
-	);
+	const userMessageIndex = messages.findLastIndex((message) => message.role === "user");
 	const userMessage = messages[userMessageIndex];
 	if (
 		typeof userMessage?.content === "string" &&
@@ -80,7 +75,10 @@ export const generateContent = async (
 				}
 				case "tool_result": {
 					await afterToolResult?.(e, { turn });
-					logger(`工具结果：${e.name}`, compactStr(e.result, { maxLength: 300, truncateMiddle: true }));
+					logger(
+						`工具结果：${e.name}`,
+						compactStr(e.result, { maxLength: 300, truncateMiddle: true }),
+					);
 					break;
 				}
 				case "done": {
@@ -112,11 +110,11 @@ export const generateContent = async (
 				contentToMessage(
 					createXMLText(
 						"system-reminder",
-						`说话风格与系统提示词里的不一致，请删减回复行数（${lineCount}行，最多4行）`,
+						`输出长度违反了系统提示词里的约定，请删减回复行数（当前${lineCount}行，最多${lineCountLimit}行）`,
 					),
 				),
 			);
-			logger(`回复行数超过限制，准备全修（${lineCount}行，最多4行）`);
+			logger(`回复行数超过限制，准备全修（${lineCount}行，最多${lineCountLimit}行）`);
 		} else {
 			pass = true;
 		}
@@ -139,10 +137,7 @@ export const generateContent = async (
  * @param url base64或公网可访问的URL
  * @throws 可能抛出异常
  */
-export const visionToText = async (
-	url: string,
-	type: "image" | "video" | "audio" = "image",
-) => {
+export const visionToText = async (url: string, type: "image" | "video" | "audio" = "image") => {
 	const urlType = checkUrlType(url);
 	if (urlType !== "base64" && urlType !== "remote") {
 		throw new Error(`不支持的URL：${url}`);
