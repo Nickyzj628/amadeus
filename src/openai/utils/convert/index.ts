@@ -1,8 +1,5 @@
-import { ensureAudioFormat } from "@/common/ffmpeg.js";
-import { checkUrlType, compressImage } from "@/common/util.js";
-import { checkSameFileName, uploadToWebdav } from "@/common/webdav.js";
+import { checkUrlType } from "@/common/util";
 import {
-	type ForwardMessageEvent,
 	isAtSegment,
 	isAudioSegment,
 	isForwardSegment,
@@ -11,12 +8,17 @@ import {
 	isTextSegment,
 	isVideoSegment,
 	type MinimalMessageEvent,
-} from "@/onebot/schemas/http-post.js";
-import { getForwardMessage, getMessage, getRecord } from "@/onebot/utils/http.js";
-import { modelRef } from "@/openai/utils/model.js";
+} from "@/onebot/schemas/http-post";
+import { modelRef } from "@/openai/utils/model";
 import type { ContentPart, Message } from "@nickyzj2023/ai";
-import { createXMLText, logger, to } from "@nickyzj2023/utils";
-import { visionToText } from "./generate-content.js";
+import { createXMLText } from "@nickyzj2023/utils";
+import {
+	forwardSegmentToEvents,
+	replySegmentToEvent,
+	stringifyAudioSegment,
+	stringifyImageSegment,
+	stringifyVideoSegment,
+} from "./segment";
 
 /** 构造 OpenAI API 消息对象 */
 export const contentToMessage = (
@@ -129,143 +131,35 @@ export const onebotToOpenAI = async (
 		}
 		// 图片
 		else if (isImageSegment(segment)) {
-			const { url: tempUrl } = segment.data;
-			const fallbackItem = "（无法识别图片）";
-
-			// 1. 压缩 + base64
-			const [error, base64] = await to(compressImage(tempUrl));
-			if (error) {
-				logger(`图片压缩失败：${error.message}`);
-				imageItems.push(fallbackItem);
-				continue;
-			}
-
-			// 2. 对于多模态，直接使用压缩后的base64
-			if (modalities?.includes("image")) {
-				imageItems.push(base64);
-			}
-			// 对于纯语言模型，使用多模态翻译后的自然语言
-			else {
-				const [error2, text] = await to(visionToText(base64));
-				if (error2) {
-					logger(`图片翻译失败：${error2.message}`);
-					imageItems.push(fallbackItem);
-					continue;
-				}
-				imageItems.push(text);
-			}
+			imageItems.push(
+				await stringifyImageSegment(segment, {
+					hasImageModality: modalities?.includes("image"),
+				}),
+			);
 		}
 		// 视频
 		else if (isVideoSegment(segment)) {
-			const { file: filename, url: tempUrl } = segment.data;
-			const fallbackItem = "（无法识别视频）";
-
-			// 1. 检查WebDav是否存在相同视频
-			let webdavUrl = filename ? await checkSameFileName(filename) : "";
-			if (!webdavUrl) {
-				// 2. 上传到 WebDav
-				const [error, url] = await to(uploadToWebdav(tempUrl, { filename }));
-				if (error) {
-					logger(`上传视频失败：${error.message}`);
-					videoItems.push(fallbackItem);
-					continue;
-				}
-				webdavUrl = url;
-			}
-
-			// 3. 使用多模态翻译后的视频描述
-			const [error3, text] = await to(visionToText(webdavUrl, "video"));
-			if (error3) {
-				logger(`视频翻译失败：${error3.message}`);
-				videoItems.push(fallbackItem);
-				continue;
-			}
-			videoItems.push(text);
+			videoItems.push(await stringifyVideoSegment(segment));
 		}
 		// 音频
 		else if (isAudioSegment(segment)) {
-			let { file: filename } = segment.data;
-			const fallbackItem = "[无法识别音频]";
-
-			// 1. 读取音频
-			const format = "wav";
-			const [error, record] = await to(getRecord(filename, format));
-			if (error) {
-				logger(`读取音频失败：${error.message}`);
-				audioItems.push(fallbackItem);
-				continue;
-			}
-
-			// 2. 确保音频格式
-			const [error2] = await to(ensureAudioFormat(record, format));
-			if (error2) {
-				logger(`转换音频格式失败：${error2.message}`);
-				audioItems.push(fallbackItem);
-				continue;
-			}
-			filename = record.file_name;
-
-			// 3. 检查WebDav是否存在相同音频
-			let webdavUrl = filename ? await checkSameFileName(filename) : "";
-			if (!webdavUrl) {
-				// 4. 上传到WebDav
-				const [error4, url] = await to(uploadToWebdav(record.file, { filename }));
-				if (error4) {
-					logger(`上传音频失败：${error4.message}`);
-					videoItems.push(fallbackItem);
-					continue;
-				}
-				webdavUrl = url;
-			}
-
-			// 5. 使用多模态翻译后的音频描述
-			const [error5, text] = await to(visionToText(webdavUrl, "audio"));
-			if (error5) {
-				logger(`音频翻译失败：${error5.message}`);
-				audioItems.push(fallbackItem);
-				continue;
-			}
-			audioItems.push(text);
+			audioItems.push(await stringifyAudioSegment(segment));
 		}
-		// @ 某人
+		// @某人
 		else if (isAtSegment(segment)) {
 			mentionedUserIds.push(segment.data.qq);
 		}
 		// 合并转发
 		else if (isForwardSegment(segment)) {
-			// 获取转发消息
-			const forwardMessages = await getForwardMessage(segment.data.id);
-
-			// 前序遍历消息段，直到全部消费完毕
-			const preorderTraverse = async (fme: ForwardMessageEvent) => {
-				// 把ForwardMessageEvenet伪造成GroupMessageEvent，统一数据结构
-				const mme: MinimalMessageEvent = { ...e, ...fme, message: fme.content };
-				const [firstMessage] = mme.message;
-				// 如果遇到嵌套的转发消息，则重复外层的解析操作
-				if (isForwardSegment(firstMessage)) {
-					const forwardMessages = await getForwardMessage(firstMessage.data.id);
-					for (const e of forwardMessages) {
-						await preorderTraverse(e);
-					}
-				} else {
-					const messages = await onebotToOpenAI(mme);
-					quotedMessages.push(...messages);
-				}
-			};
-
-			for (const e of forwardMessages) {
-				await preorderTraverse(e);
+			for (const quotedEvent of await forwardSegmentToEvents(segment, e)) {
+				quotedMessages.push(...(await onebotToOpenAI(quotedEvent)));
 			}
 		}
 		// 回复
 		else if (isReplySegment(segment)) {
-			const e = await getMessage(segment.data.id);
-			if (e) {
-				const repliedMessages = await onebotToOpenAI(e, {
-					...options,
-					isQuoted: true,
-				});
-				quotedMessages.push(...repliedMessages);
+			const repliedEvent = await replySegmentToEvent(segment);
+			if (repliedEvent) {
+				quotedMessages.push(...(await onebotToOpenAI(repliedEvent, { isQuoted: true })));
 			}
 		}
 	}

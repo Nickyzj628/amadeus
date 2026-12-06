@@ -1,9 +1,9 @@
 import type { Message } from "@nickyzj2023/ai";
 import { createXMLText, logger } from "@nickyzj2023/utils";
-import { loadJSON, saveJSON } from "@/common/db.js";
-import config from "@/common/config.js";
-import { SYSTEM_PROMPT } from "./constants.js";
-import { modelRef } from "./model.js";
+import { loadJSON, saveJSON } from "@/common/db";
+import config from "@/common/config";
+import { SYSTEM_PROMPT } from "./constants";
+import { modelRef } from "./model";
 
 const groupMessagesMap = new Map<number, Message[]>();
 

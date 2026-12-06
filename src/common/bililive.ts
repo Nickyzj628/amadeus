@@ -1,14 +1,14 @@
 import { fetcher, logger, to } from "@nickyzj2023/utils";
 import { safeParse } from "valibot";
-import config from "@/common/config.js";
-import type { Segment } from "@/onebot/schemas/http-post.js";
-import { sendGroupMessage } from "../onebot/utils/http.js";
-import { textToSegment, urlToImageSegment } from "../onebot/utils/segment.js";
+import config from "@/common/config";
+import type { Segment } from "@/onebot/schemas/http-post";
+import { sendGroupMessage } from "../onebot/utils/http";
+import { textToSegment, urlToImageSegment } from "../onebot/utils/segment";
 import {
 	QueryRoomInfoResponseSchema,
 	QueryRoomStatusResponseSchema,
 	type RoomStatus,
-} from "./schemas/bili.js";
+} from "./schemas/bili";
 
 const GROUP_IDS = config.brec?.groupIds ?? [];
 const UIDS = config.brec?.uids ?? [];

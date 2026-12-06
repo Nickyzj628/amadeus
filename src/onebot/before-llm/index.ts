@@ -1,10 +1,10 @@
-import config from "@/common/config.js";
-import type { GroupMessageEvent, Segment } from "@/onebot/schemas/http-post.js";
-import { contentToMessage } from "@/openai/utils/convert.js";
+import config from "@/common/config";
+import type { GroupMessageEvent, Segment } from "@/onebot/schemas/http-post";
+import { contentToMessage } from "@/openai/utils/convert";
 import type { Message, ToolCallEvent, ToolResultEvent } from "@nickyzj2023/ai";
 import { createXMLText } from "@nickyzj2023/utils";
-import { extractTextFromSegments } from "../utils/segment.js";
-import { resolveBiliLink, roomInfoToSegments, videoDetailToSegments } from "./bililink.js";
+import { extractTextFromSegments } from "../utils/segment";
+import { resolveBiliLink, roomInfoToSegments, videoDetailToSegments } from "./bililink";
 
 /**
  * 调用大模型之前的生命周期，如果消息无需模型处理，则返回要回复的消息段

@@ -1,11 +1,11 @@
-import config from "@/common/config.js";
-import type { GroupMessageEvent } from "@/onebot/schemas/http-post.js";
+import config from "@/common/config";
+import type { GroupMessageEvent } from "@/onebot/schemas/http-post";
 import { compact, type Message, type Usage } from "@nickyzj2023/ai";
 import { to } from "@nickyzj2023/utils";
-import { SUMMARIZE_PROMPT } from "../utils/constants.js";
-import { collectMemories, deleteInjectedMemory } from "../utils/memory.js";
-import { modelRef } from "../utils/model.js";
-import { summarizeNDay } from "./compact.js";
+import { SUMMARIZE_PROMPT } from "../utils/constants";
+import { collectMemories, deleteInjectedMemory } from "../utils/memory";
+import { modelRef } from "../utils/model";
+import { summarizeNDay } from "./compact";
 
 /**
  * 调用大模型之后（无论成败）的生命周期

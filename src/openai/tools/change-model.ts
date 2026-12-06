@@ -1,6 +1,6 @@
 import { defineTool } from "@nickyzj2023/ai";
-import config from "@/common/config.js";
-import { findModelByName, modelRef } from "@/openai/utils/model.js";
+import config from "@/common/config";
+import { findModelByName, modelRef } from "@/openai/utils/model";
 
 export default defineTool(
 	"change_model",

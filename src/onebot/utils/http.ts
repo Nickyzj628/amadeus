@@ -1,12 +1,12 @@
-import config from "@/common/config.js";
-import type { Segment } from "@/onebot/schemas/http-post.js";
+import config from "@/common/config";
+import type { Segment } from "@/onebot/schemas/http-post";
 import {
 	GetForwardMessageResponseSchema,
 	GetGroupFileUrlResponseSchema,
 	GetMessageHistoryResponseSchema,
 	GetMessageResponseSchema,
 	GetRecordResponseSchema,
-} from "@/onebot/schemas/http.js";
+} from "@/onebot/schemas/http";
 import { fetcher } from "@nickyzj2023/utils";
 import { safeParse } from "valibot";
 

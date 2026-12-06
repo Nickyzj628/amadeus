@@ -1,9 +1,9 @@
 import { defineTool } from "@nickyzj2023/ai";
 import { fetcher, logger, to } from "@nickyzj2023/utils";
 import { array, number, object, optional, safeParse, string } from "valibot";
-import config from "@/common/config.js";
-import { sendGroupMessage } from "@/onebot/utils/http.js";
-import { urlToImageSegment } from "@/onebot/utils/segment.js";
+import config from "@/common/config";
+import { sendGroupMessage } from "@/onebot/utils/http";
+import { urlToImageSegment } from "@/onebot/utils/segment";
 
 // 真正要用的只有图片地址，其余都是元信息和账单，缺了也不耽误取图，所以一律optional
 const ResponseSchema = object({

@@ -1,5 +1,5 @@
 import { defineTool } from "@nickyzj2023/ai";
-import { buildMemoryMessage, loadMemory } from "../utils/memory.js";
+import { buildMemoryMessage, loadMemory } from "../utils/memory";
 
 export default defineTool(
 	"load_memory",

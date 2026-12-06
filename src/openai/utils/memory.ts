@@ -6,15 +6,15 @@ import {
 	hasXmlTag,
 	logger,
 } from "@nickyzj2023/utils";
-import { loadJSON, saveJSON } from "@/common/db.js";
-import { generateUUID } from "@/common/util.js";
-import config from "@/common/config.js";
-import deleteMemoryTool from "../tools/delete-memory.js";
-import saveMemoryTool from "../tools/save-memory.js";
-import skipReply from "../tools/skip-reply.js";
-import { COLLECT_MEMORIES_PROMPT } from "./constants.js";
-import { contentToMessage } from "./convert.js";
-import { modelRef } from "./model.js";
+import { loadJSON, saveJSON } from "@/common/db";
+import { generateUUID } from "@/common/util";
+import config from "@/common/config";
+import deleteMemoryTool from "../tools/delete-memory";
+import saveMemoryTool from "../tools/save-memory";
+import skipReply from "../tools/skip-reply";
+import { COLLECT_MEMORIES_PROMPT } from "./constants";
+import { contentToMessage } from "./convert";
+import { modelRef } from "./model";
 
 // { id1: "24岁", id2: "是学生" }
 type UserMemory = Record<string, string>;

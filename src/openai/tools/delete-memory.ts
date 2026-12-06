@@ -1,5 +1,5 @@
 import { defineTool } from "@nickyzj2023/ai";
-import { deleteMemory } from "../utils/memory.js";
+import { deleteMemory } from "../utils/memory";
 
 export default defineTool(
 	"delete_memory",

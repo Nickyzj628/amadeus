@@ -1,7 +1,7 @@
 import { defineTool } from "@nickyzj2023/ai";
 import { fetcher, to } from "@nickyzj2023/utils";
 import { array, nullable, number, object, optional, safeParse, string } from "valibot";
-import config from "@/common/config.js";
+import config from "@/common/config";
 
 const ResponseSchema = object({
 	results: array(

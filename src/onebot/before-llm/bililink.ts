@@ -1,14 +1,14 @@
 import { fetcher, getRealURL, logger } from "@nickyzj2023/utils";
 import { parse } from "valibot";
-import { queryRoomInfo } from "@/common/bililive.js";
-import type { RoomInfo } from "@/common/schemas/bili.js";
+import { queryRoomInfo } from "@/common/bililive";
+import type { RoomInfo } from "@/common/schemas/bili";
 import {
 	type GetVideoDetail,
 	GetVideoDetailSchema,
-} from "@/common/schemas/bili.js";
-import { formatNumberCompact } from "@/common/util.js";
-import type { Segment } from "../schemas/http-post.js";
-import { textToSegment, urlToImageSegment } from "../utils/segment.js";
+} from "@/common/schemas/bili";
+import { formatNumberCompact } from "@/common/util";
+import type { Segment } from "../schemas/http-post";
+import { textToSegment, urlToImageSegment } from "../utils/segment";
 
 const api = fetcher("https://api.bilibili.com/x/web-interface");
 

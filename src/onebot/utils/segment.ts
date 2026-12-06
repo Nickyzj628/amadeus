@@ -3,7 +3,7 @@ import type {
 	ImageSegment,
 	Segment,
 	TextSegment,
-} from "@/onebot/schemas/http-post.js";
+} from "@/onebot/schemas/http-post";
 
 /** 构造纯文本消息段 */
 export const textToSegment = (text: string): TextSegment => ({

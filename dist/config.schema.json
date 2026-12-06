@@ -25,7 +25,11 @@
 					"description": "OneBot HTTP POST服务端口号，用于机器人接收消息"
 				}
 			},
-			"required": ["selfId", "onebotHttpPort", "onebotHttpPostPort"],
+			"required": [
+				"selfId",
+				"onebotHttpPort",
+				"onebotHttpPostPort"
+			],
 			"additionalProperties": false,
 			"description": "机器人核心配置"
 		},
@@ -49,7 +53,12 @@
 					"modalities": {
 						"type": "array",
 						"items": {
-							"enum": ["text", "image", "audio", "video"],
+							"enum": [
+								"text",
+								"image",
+								"audio",
+								"video"
+							],
 							"type": "string"
 						},
 						"description": "模型支持的消息输入类型，默认只有text"
@@ -60,7 +69,9 @@
 						"description": "模型最大上下文，默认131072"
 					}
 				},
-				"required": ["baseUrl"]
+				"required": [
+					"baseUrl"
+				]
 			},
 			"minItems": 1,
 			"description": "模型列表，需满足：兼容OpenAI API请求格式；至少有一个能理解图片；最好支持工具调用"
@@ -68,13 +79,13 @@
 		"apiKeys": {
 			"type": "object",
 			"properties": {
-				"deepseek": {
+				"tinyfish": {
 					"type": "string",
-					"description": "DeepSeek的联网搜索工具"
+					"description": "TinyFish的免费联网搜索"
 				},
 				"agnes": {
 					"type": "string",
-					"description": "Agnes的文生图服务"
+					"description": "Agnes的免费文生图"
 				}
 			},
 			"required": [],
@@ -90,7 +101,10 @@
 				"type": "object",
 				"properties": {
 					"type": {
-						"enum": ["streamable_http", "sse"],
+						"enum": [
+							"streamable_http",
+							"sse"
+						],
 						"type": "string",
 						"description": "连接方式"
 					},
@@ -114,7 +128,10 @@
 						"description": "不加载的工具名"
 					}
 				},
-				"required": ["type", "url"]
+				"required": [
+					"type",
+					"url"
+				]
 			},
 			"description": "远程MCP工具（可选），键名随便取，值是单个MCP服务配置"
 		},
@@ -136,7 +153,10 @@
 					"description": "要推送到哪些QQ群"
 				}
 			},
-			"required": ["uids", "groupIds"],
+			"required": [
+				"uids",
+				"groupIds"
+			],
 			"additionalProperties": false,
 			"description": "B站直播通知推送（可选）"
 		},
@@ -224,7 +244,13 @@
 			"description": "一些优化体验的杂项（建议默认）"
 		}
 	},
-	"required": ["bot", "models", "apiKeys", "mcpServers", "etc"],
+	"required": [
+		"bot",
+		"models",
+		"apiKeys",
+		"mcpServers",
+		"etc"
+	],
 	"additionalProperties": false,
 	"$schema": "http://json-schema.org/draft-07/schema#"
 }

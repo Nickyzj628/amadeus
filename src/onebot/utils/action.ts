@@ -1,8 +1,8 @@
 import { sleep } from "@nickyzj2023/utils";
-import { normalizeText } from "@/common/util.js";
-import { isTextSegment, type Segment } from "@/onebot/schemas/http-post.js";
-import { sendGroupMessage } from "./http.js";
-import { textToSegment, userIdToAtSegment } from "./segment.js";
+import { normalizeText } from "@/common/util";
+import { isTextSegment, type Segment } from "@/onebot/schemas/http-post";
+import { sendGroupMessage } from "./http";
+import { textToSegment, userIdToAtSegment } from "./segment";
 
 /** 构造回复消息体 */
 export const makeReplyBody = (

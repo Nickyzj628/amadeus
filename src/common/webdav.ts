@@ -1,5 +1,5 @@
 import { readFile, unlink } from "node:fs/promises";
-import { checkUrlType } from "./util.js";
+import { checkUrlType } from "./util";
 
 export const WEBDAV_BASE = "https://u34529.nyat.app:36481/Amadeus";
 export const WEBDAV_LOCAL_BASE = "E:/Storage/Amadeus";

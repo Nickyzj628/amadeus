@@ -6,7 +6,7 @@ import { toJsonSchema } from "@valibot/to-json-schema";
 import { execSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { ConfigSchema } from "../src/common/schemas/config.js";
+import { ConfigSchema } from "../src/common/schemas/config";
 
 const CONFIG_PATH = resolve("dist/config.json");
 const BACKUP_PATH = resolve(".config.json.bak");

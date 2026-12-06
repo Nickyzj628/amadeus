@@ -21,7 +21,7 @@ QQ群聊机器人，TypeScript+ESM单入口`src/index.ts`，没有测试套件�
 
 ## 代码约定
 
-- NodeNext的ESM：相对导入必须写`.js`后缀，`@/*`别名指向`src/*`，`verbatimModuleSyntax`要求类型用`import type`
+- ESM但`moduleResolution`是`bundler`：相对导入不用写`.js`后缀，目录导入也省略`/index`（`tsdown`打包、`tsx`跑dev都能解析），`@/*`别名指向`src/*`，`verbatimModuleSyntax`要求类型用`import type`
 - `src/common/http-server.ts`是手写的Hono子集，只支持精确路径和get/post/put/delete，别按完整框架去扩展
 - `src/config-schema.ts`是配置校验唯一来源：顶层及`bot`/`etc`/`apiKeys`用`strictObject`，多写字段会启动报错；`models`和MCP服务用`looseObject`透传自定义请求体字段
 - `src/common/webdav.ts`里的WebDAV地址和本地路径是作者私有硬编码，别当通用配置改写

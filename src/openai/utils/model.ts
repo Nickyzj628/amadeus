@@ -1,4 +1,4 @@
-import config from "@/common/config.js";
+import config from "@/common/config";
 import type { Model } from "@nickyzj2023/ai";
 
 /** 当前使用的模型 */

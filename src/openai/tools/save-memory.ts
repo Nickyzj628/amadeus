@@ -1,6 +1,6 @@
 import { defineTool } from "@nickyzj2023/ai";
 import { compactStr, to } from "@nickyzj2023/utils";
-import { saveMemory } from "../utils/memory.js";
+import { saveMemory } from "../utils/memory";
 
 export default defineTool(
 	"save_memory",

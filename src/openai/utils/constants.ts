@@ -2,8 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { estimateTextTokens } from "@nickyzj2023/ai";
 import { logger } from "@nickyzj2023/utils";
-import { get } from "@/common/util.js";
-import config from "@/common/config.js";
+import { get } from "@/common/util";
+import config from "@/common/config";
 
 const PROMPTS_DIR = path.resolve("src/openai/prompts");
 

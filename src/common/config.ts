@@ -1,8 +1,8 @@
-import { formatIssues } from "@/common/schemas/index.js";
+import { formatIssues } from "@/common/schemas";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { safeParse } from "valibot";
-import { type Config, ConfigSchema } from "./schemas/config.js";
+import { type Config, ConfigSchema } from "./schemas/config";
 
 const CONFIG_PATH = resolve("dist/config.json");
 

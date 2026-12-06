@@ -1,10 +1,10 @@
-import config from "@/common/config.js";
-import type { GetRecordResponse } from "@/onebot/schemas/http.js";
+import config from "@/common/config";
+import type { GetRecordResponse } from "@/onebot/schemas/http";
 import { readFile, stat, unlink, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
-import { checkUrlType, generateUUID, splitFilename } from "./util.js";
+import { checkUrlType, generateUUID, splitFilename } from "./util";
 
 /** decodeAudioToFmt的返回值 */
 type DecodeAudioResult = {

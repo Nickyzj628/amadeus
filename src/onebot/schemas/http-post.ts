@@ -3,8 +3,8 @@
 // @see https://github.com/botuniverse/onebot-11/blob/master/event/message.md
 // ================================
 
-import config from "@/common/config.js";
-import { normalizeText } from "@/common/util.js";
+import config from "@/common/config";
+import { normalizeText } from "@/common/util";
 import {
 	any,
 	array,

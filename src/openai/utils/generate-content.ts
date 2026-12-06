@@ -1,7 +1,7 @@
-import config from "@/common/config.js";
-import { checkUrlType, normalizeText } from "@/common/util.js";
-import { openaiTools } from "@/openai/tools/index.js";
-import { findModelByModality, findNextModelByModality, modelRef } from "@/openai/utils/model.js";
+import config from "@/common/config";
+import { checkUrlType, normalizeText } from "@/common/util";
+import { openaiTools } from "@/openai/tools";
+import { findModelByModality, findNextModelByModality, modelRef } from "@/openai/utils/model";
 import {
 	type Message,
 	type Model,
@@ -11,8 +11,8 @@ import {
 	type Usage,
 } from "@nickyzj2023/ai";
 import { compactStr, createXMLText, logger } from "@nickyzj2023/utils";
-import { IDENTITY_ANCHOR, VISION_UNDERSTANDING_PROMPT } from "./constants.js";
-import { contentToMessage, urlToContentPart } from "./convert.js";
+import { IDENTITY_ANCHOR, VISION_UNDERSTANDING_PROMPT } from "./constants";
+import { contentToMessage, urlToContentPart } from "./convert";
 
 /**
  * 传入OpenAI API兼容的messages数组，返回大模型最终回复内容

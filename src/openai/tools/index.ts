@@ -1,16 +1,16 @@
-import config from "@/common/config.js";
+import config from "@/common/config";
 import { estimateTextTokens, getWeather } from "@nickyzj2023/ai";
 import { loadMCPTools } from "@nickyzj2023/ai/mcp";
 import { logger } from "@nickyzj2023/utils";
-import changeModel from "./change-model.js";
-import decodeAbbr from "./decode-abbr.js";
-import deleteMemory from "./delete-memory.js";
-import generateImage from "./generate-image.js";
-import loadMemory from "./load-memory.js";
-import saveMemory from "./save-memory.js";
-import skipReply from "./skip-reply.js";
-import webFetch from "./web-fetch.js";
-import webSearch from "./web-search.js";
+import changeModel from "./change-model";
+import decodeAbbr from "./decode-abbr";
+import deleteMemory from "./delete-memory";
+import generateImage from "./generate-image";
+import loadMemory from "./load-memory";
+import saveMemory from "./save-memory";
+import skipReply from "./skip-reply";
+import webFetch from "./web-fetch";
+import webSearch from "./web-search";
 
 /**
  * 可直接传入/chat/completions的tools参数

@@ -13,7 +13,7 @@ import {
 	optional,
 	string,
 } from "valibot";
-import { ForwardMessageEventSchema, GroupMessageEventSchema } from "./http-post.js";
+import { ForwardMessageEventSchema, GroupMessageEventSchema } from "./http-post";
 
 /**
  * 创建通用响应 Schema
