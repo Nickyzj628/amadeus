@@ -1,6 +1,6 @@
-import { ensureAudioFormat } from "@/common/ffmpeg";
-import { compressImage } from "@/common/util";
-import { checkSameFileName, uploadToWebdav } from "@/common/webdav";
+import { ensureAudioFormat } from "@/utils/ffmpeg";
+import { compressImage } from "@/utils/util";
+import { checkSameFileName, uploadToWebdav } from "@/utils/webdav";
 import {
 	type AudioSegment,
 	type ForwardSegment,
@@ -8,10 +8,10 @@ import {
 	type MinimalMessageEvent,
 	type ReplySegment,
 	type VideoSegment,
-} from "@/onebot/schemas/http-post";
+} from "@/schemas/http-post";
 import { getForwardMessage, getMessage, getRecord } from "@/onebot/utils/http";
 import { logger, to } from "@nickyzj2023/utils";
-import { visionToText } from "../generate-content";
+import { visionToText } from "../openai/utils/generate-content";
 
 export const stringifyImageSegment = async (
 	segment: ImageSegment,
@@ -111,10 +111,7 @@ export const stringifyAudioSegment = async (segment: AudioSegment) => {
  * 把合并转发消息解析为消息事件数组
  * @remarks 嵌套的转发交给调用方递归处理，避免循环引用
  */
-export const forwardSegmentToEvents = async (
-	segment: ForwardSegment,
-	e: MinimalMessageEvent,
-) => {
+export const forwardSegmentToEvents = async (segment: ForwardSegment, e: MinimalMessageEvent) => {
 	// 获取转发消息
 	const forwardMessages = await getForwardMessage(segment.data.id);
 

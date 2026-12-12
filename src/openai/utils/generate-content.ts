@@ -1,7 +1,7 @@
-import config from "@/common/config";
-import { checkUrlType, normalizeText } from "@/common/util";
 import { openaiTools } from "@/openai/tools";
 import { findModelByModality, findNextModelByModality, modelRef } from "@/openai/utils/model";
+import config from "@/utils/config";
+import { checkUrlType, normalizeText } from "@/utils/util";
 import {
 	type Message,
 	type Model,
@@ -11,8 +11,8 @@ import {
 	type Usage,
 } from "@nickyzj2023/ai";
 import { compactStr, createXMLText, logger } from "@nickyzj2023/utils";
-import { IDENTITY_ANCHOR, VISION_UNDERSTANDING_PROMPT } from "./constants";
-import { contentToMessage, urlToContentPart } from "./convert";
+import { contentToMessage, urlToContentPart } from "../../onebot-openai";
+import { IDENTITY_ANCHOR, VISION_UNDERSTANDING_PROMPT } from "../../utils/prompt";
 
 /**
  * 传入OpenAI API兼容的messages数组，返回大模型最终回复内容

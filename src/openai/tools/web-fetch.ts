@@ -1,4 +1,4 @@
-import config from "@/common/config";
+import config from "@/utils/config";
 import { defineTool } from "@nickyzj2023/ai";
 import { fetcher, to } from "@nickyzj2023/utils";
 import { array, nullable, object, safeParse, string } from "valibot";

@@ -1,6 +1,6 @@
-import config from "@/common/config";
-import type { GroupMessageEvent, Segment } from "@/onebot/schemas/http-post";
-import { contentToMessage } from "@/openai/utils/convert";
+import config from "@/utils/config";
+import type { GroupMessageEvent, Segment } from "@/schemas/http-post";
+import { contentToMessage } from "@/onebot-openai";
 import type { Message, ToolCallEvent, ToolResultEvent } from "@nickyzj2023/ai";
 import { createXMLText } from "@nickyzj2023/utils";
 import { extractTextFromSegments } from "../utils/segment";

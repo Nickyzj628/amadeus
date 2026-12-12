@@ -1,13 +1,10 @@
 import { fetcher, getRealURL, logger } from "@nickyzj2023/utils";
 import { parse } from "valibot";
-import { queryRoomInfo } from "@/common/bililive";
-import type { RoomInfo } from "@/common/schemas/bili";
-import {
-	type GetVideoDetail,
-	GetVideoDetailSchema,
-} from "@/common/schemas/bili";
-import { formatNumberCompact } from "@/common/util";
-import type { Segment } from "../schemas/http-post";
+import { queryRoomInfo } from "@/utils/bililive";
+import type { RoomInfo } from "@/schemas/bili";
+import { type GetVideoDetail, GetVideoDetailSchema } from "@/schemas/bili";
+import { formatNumberCompact } from "@/utils/util";
+import type { Segment } from "../../schemas/http-post";
 import { textToSegment, urlToImageSegment } from "../utils/segment";
 
 const api = fetcher("https://api.bilibili.com/x/web-interface");
@@ -105,15 +102,7 @@ export const videoDetailToSegments = (videoDetail: GetVideoDetail["data"]) => {
 };
 
 export const roomInfoToSegments = (roomInfo: RoomInfo) => {
-	const {
-		keyframe,
-		title,
-		live_status,
-		area_name,
-		live_time,
-		short_id,
-		room_id,
-	} = roomInfo;
+	const { keyframe, title, live_status, area_name, live_time, short_id, room_id } = roomInfo;
 
 	return [
 		keyframe && urlToImageSegment(keyframe /** || user_cover */),

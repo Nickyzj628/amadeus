@@ -1,7 +1,7 @@
+import config from "@/utils/config";
 import { compact, type Message } from "@nickyzj2023/ai";
 import { extractXmlTagContent, logger } from "@nickyzj2023/utils";
-import config from "@/common/config";
-import { SUMMARIZE_PROMPT } from "../utils/constants";
+import { SUMMARIZE_PROMPT } from "../../utils/prompt";
 import { modelRef } from "../utils/model";
 
 /**
@@ -11,9 +11,7 @@ import { modelRef } from "../utils/model";
 export const summarizeNDay = async (
 	messages: Message[],
 	options?: {
-		beforeSummarize?: Parameters<
-			typeof compact.summarizeMessages
-		>[1]["beforeSummarize"];
+		beforeSummarize?: Parameters<typeof compact.summarizeMessages>[1]["beforeSummarize"];
 	},
 ) => {
 	// 1. 计算最大日期
@@ -40,8 +38,7 @@ export const summarizeNDay = async (
 	// 1.1 快速判断第一条含有time的消息，是否已经超过maxDate
 	const firstTimeMessage = messages.find(
 		(message) =>
-			typeof message.content === "string" &&
-			extractXmlTagContent(message.content, "time"),
+			typeof message.content === "string" && extractXmlTagContent(message.content, "time"),
 	);
 	if (!firstTimeMessage || !isLTEMaxDate(firstTimeMessage)) {
 		return;

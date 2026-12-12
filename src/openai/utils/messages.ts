@@ -1,8 +1,8 @@
+import config from "@/utils/config";
+import { loadJSON, saveJSON } from "@/utils/db";
 import type { Message } from "@nickyzj2023/ai";
 import { createXMLText, logger } from "@nickyzj2023/utils";
-import { loadJSON, saveJSON } from "@/common/db";
-import config from "@/common/config";
-import { SYSTEM_PROMPT } from "./constants";
+import { SYSTEM_PROMPT } from "../../utils/prompt";
 import { modelRef } from "./model";
 
 const groupMessagesMap = new Map<number, Message[]>();
@@ -99,8 +99,5 @@ export const saveMessages = async (groupId?: number, messages?: Message[]) => {
 		return;
 	}
 
-	await saveJSON(
-		`/data/group/${groupId}.json`,
-		messages ?? groupMessagesMap.get(groupId),
-	);
+	await saveJSON(`/data/group/${groupId}.json`, messages ?? groupMessagesMap.get(groupId));
 };

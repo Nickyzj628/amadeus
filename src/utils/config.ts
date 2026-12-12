@@ -1,8 +1,7 @@
-import { formatIssues } from "@/common/schemas";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { safeParse } from "valibot";
-import { type Config, ConfigSchema } from "./schemas/config";
+import { type Config, ConfigSchema } from "../schemas/config";
 
 const CONFIG_PATH = resolve("dist/config.json");
 
@@ -27,7 +26,7 @@ const loadConfig = (): Config => {
 
 	const validation = safeParse(ConfigSchema, json);
 	if (!validation.success) {
-		throw new Error(`config.json配置有误：\n${formatIssues(validation.issues)}`);
+		throw new Error(`config.json配置有误：\n${validation.issues[0].message}`);
 	}
 
 	return validation.output;

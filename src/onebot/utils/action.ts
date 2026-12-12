@@ -1,6 +1,6 @@
 import { sleep } from "@nickyzj2023/utils";
-import { normalizeText } from "@/common/util";
-import { isTextSegment, type Segment } from "@/onebot/schemas/http-post";
+import { normalizeText } from "@/utils/util";
+import { isTextSegment, type Segment } from "@/schemas/http-post";
 import { sendGroupMessage } from "./http";
 import { textToSegment, userIdToAtSegment } from "./segment";
 

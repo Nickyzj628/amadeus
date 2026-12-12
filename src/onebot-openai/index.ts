@@ -1,4 +1,4 @@
-import { checkUrlType } from "@/common/util";
+import { checkUrlType } from "@/utils/util";
 import {
 	isAtSegment,
 	isAudioSegment,
@@ -8,7 +8,7 @@ import {
 	isTextSegment,
 	isVideoSegment,
 	type MinimalMessageEvent,
-} from "@/onebot/schemas/http-post";
+} from "@/schemas/http-post";
 import { modelRef } from "@/openai/utils/model";
 import type { ContentPart, Message } from "@nickyzj2023/ai";
 import { createXMLText } from "@nickyzj2023/utils";

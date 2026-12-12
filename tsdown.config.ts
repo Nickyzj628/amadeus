@@ -10,7 +10,7 @@ export default defineConfig({
   shims: true,
   copy: [
     {
-      from: "src/openai/prompts/**/*.md",
+      from: "src/prompts/**/*.md",
       flatten: false,
     },
     { from: "scripts/config.example.json" },

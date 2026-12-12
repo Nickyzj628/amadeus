@@ -1,4 +1,4 @@
-import config from "@/common/config";
+import config from "@/utils/config";
 import { estimateTextTokens, getWeather } from "@nickyzj2023/ai";
 import { loadMCPTools } from "@nickyzj2023/ai/mcp";
 import { logger } from "@nickyzj2023/utils";

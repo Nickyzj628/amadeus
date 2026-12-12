@@ -1,9 +1,4 @@
-import type {
-	AtSegment,
-	ImageSegment,
-	Segment,
-	TextSegment,
-} from "@/onebot/schemas/http-post";
+import type { AtSegment, ImageSegment, Segment, TextSegment } from "@/schemas/http-post";
 
 /** 构造纯文本消息段 */
 export const textToSegment = (text: string): TextSegment => ({
@@ -12,9 +7,7 @@ export const textToSegment = (text: string): TextSegment => ({
 });
 
 /** 构造@消息段 */
-export const userIdToAtSegment = (
-	userId: string | number | "all",
-): AtSegment => ({
+export const userIdToAtSegment = (userId: string | number | "all"): AtSegment => ({
 	type: "at",
 	data: { qq: String(userId) },
 });

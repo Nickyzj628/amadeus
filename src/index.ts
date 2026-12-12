@@ -2,25 +2,25 @@ import type { Usage } from "@nickyzj2023/ai";
 import { extractErrorMessage, logger, to } from "@nickyzj2023/utils";
 import { setupSystemProxy } from "@nickyzj2023/utils/node";
 import { safeParse } from "valibot";
-import { startBiliLiveTimer } from "./common/bililive";
-import config, { checkRequiredConfig } from "./common/config";
-import { createApp, serve } from "./common/http-server";
+import { startBiliLiveTimer } from "./utils/bililive";
+import config, { checkRequiredConfig } from "./utils/config";
+import { createApp, serve } from "./utils/http-server";
 import { afterToolResult, beforeLLM, beforeToolCall } from "./onebot/before-llm";
-import { GroupMessageEventSchema, isAtSelfSegment } from "./onebot/schemas/http-post";
+import { GroupMessageEventSchema, isAtSelfSegment } from "./schemas/http-post";
 import { makeReplyBody, replyLikeHuman } from "./onebot/utils/action";
 import { sendGroupMessage } from "./onebot/utils/http";
-import { afterTry } from "./openai/after-try";
-import { onebotToOpenAI } from "./openai/utils/convert";
+import { afterLLM } from "./openai/after-llm";
+import { onebotToOpenAI } from "./onebot-openai";
 import { generateContent } from "./openai/utils/generate-content";
 import { injectMemory } from "./openai/utils/memory";
 import { loadMessages, saveMessages } from "./openai/utils/messages";
 
 checkRequiredConfig();
-
 setupSystemProxy();
 
-// OneBot协议端通过config.onebotHttpPostPort端口发消息到这里
 const app = createApp();
+
+// OneBot协议端发消息到POST 127.0.0.1:{config.onebotHttpPostPort}/
 app.post("/", async (c) => {
 	// 跳过无法处理的消息类型
 	const body = await c.req.json();
@@ -107,7 +107,7 @@ app.post("/", async (c) => {
 			return error;
 		} finally {
 			// 请求模型之后的生命周期，用于整理上下文
-			await afterTry(e, messages, {
+			await afterLLM(e, messages, {
 				shouldRemoveInjectedMemory: hasInjectedMemory,
 				usage,
 			});
@@ -130,14 +130,14 @@ app.post("/", async (c) => {
 	return c.body(null, 204);
 });
 
-// 启动B站直播推送
-const stopBiliLiveTimer = startBiliLiveTimer();
-
 // 启动HTTP服务器
 const server = serve(app, config.bot.onebotHttpPostPort);
 server.on("listening", () => {
 	logger("服务器已启动", server.address());
 });
+
+// 启动B站直播推送
+const stopBiliLiveTimer = startBiliLiveTimer();
 
 // 优雅退出程序
 const onShutdown = async (signal: string) => {

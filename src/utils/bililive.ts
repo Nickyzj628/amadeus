@@ -1,14 +1,14 @@
 import { fetcher, logger, to } from "@nickyzj2023/utils";
 import { safeParse } from "valibot";
-import config from "@/common/config";
-import type { Segment } from "@/onebot/schemas/http-post";
+import config from "@/utils/config";
+import type { Segment } from "@/schemas/http-post";
 import { sendGroupMessage } from "../onebot/utils/http";
 import { textToSegment, urlToImageSegment } from "../onebot/utils/segment";
 import {
 	QueryRoomInfoResponseSchema,
 	QueryRoomStatusResponseSchema,
 	type RoomStatus,
-} from "./schemas/bili";
+} from "../schemas/bili";
 
 const GROUP_IDS = config.brec?.groupIds ?? [];
 const UIDS = config.brec?.uids ?? [];
@@ -25,17 +25,12 @@ const liveApi = fetcher("https://api.live.bilibili.com/room/v1");
 export const queryRoomInfoMapByUids = async (uids: number[]) => {
 	const queryString = uids.map((id) => `uids[]=${id}`).join("&");
 
-	const [error, response] = await to(
-		liveApi.get(`/Room/get_status_info_by_uids?${queryString}`),
-	);
+	const [error, response] = await to(liveApi.get(`/Room/get_status_info_by_uids?${queryString}`));
 	if (error) {
 		throw new Error(`查询直播间状态失败：${error.message}`);
 	}
 
-	const { success, issues, output } = safeParse(
-		QueryRoomStatusResponseSchema,
-		response,
-	);
+	const { success, issues, output } = safeParse(QueryRoomStatusResponseSchema, response);
 	if (!success) {
 		throw new Error(`查询直播间状态失败：${issues[0].message}`);
 	}
@@ -49,17 +44,12 @@ export const queryRoomInfoMapByUids = async (uids: number[]) => {
  * @see https://sessionhu.github.io/bilibili-API-collect/docs/live/info.html#获取直播间信息
  */
 export const queryRoomInfo = async (roomId: number | string) => {
-	const [error, response] = await to(
-		liveApi.get(`/Room/get_info?room_id=${roomId}`),
-	);
+	const [error, response] = await to(liveApi.get(`/Room/get_info?room_id=${roomId}`));
 	if (error) {
 		throw new Error(`查询直播间信息失败：${error.message}`);
 	}
 
-	const { success, issues, output } = safeParse(
-		QueryRoomInfoResponseSchema,
-		response,
-	);
+	const { success, issues, output } = safeParse(QueryRoomInfoResponseSchema, response);
 	if (!success) {
 		throw new Error(`查询直播间信息失败：${issues[0].message}`);
 	}

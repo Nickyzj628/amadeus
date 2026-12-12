@@ -1,5 +1,5 @@
-import config from "@/common/config";
-import type { GetRecordResponse } from "@/onebot/schemas/http";
+import config from "@/utils/config";
+import type { GetRecordResponse } from "@/schemas/http";
 import { readFile, stat, unlink, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";

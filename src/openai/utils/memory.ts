@@ -1,3 +1,6 @@
+import config from "@/utils/config";
+import { loadJSON, saveJSON } from "@/utils/db";
+import { generateUUID } from "@/utils/util";
 import { type Message, runAgent, type Usage } from "@nickyzj2023/ai";
 import {
 	compactStr,
@@ -6,14 +9,11 @@ import {
 	hasXmlTag,
 	logger,
 } from "@nickyzj2023/utils";
-import { loadJSON, saveJSON } from "@/common/db";
-import { generateUUID } from "@/common/util";
-import config from "@/common/config";
+import { contentToMessage } from "../../onebot-openai";
+import { COLLECT_MEMORIES_PROMPT } from "../../utils/prompt";
 import deleteMemoryTool from "../tools/delete-memory";
 import saveMemoryTool from "../tools/save-memory";
 import skipReply from "../tools/skip-reply";
-import { COLLECT_MEMORIES_PROMPT } from "./constants";
-import { contentToMessage } from "./convert";
 import { modelRef } from "./model";
 
 // { id1: "24岁", id2: "是学生" }
@@ -59,11 +59,7 @@ export const loadMemory = async (userId: number) => {
  * @param memoryId 记忆UUID，不传就是创建，传了就是更新
  * @remarks 如果超出预算（1375字符），会抛异常
  */
-export const saveMemory = async (
-	text: string,
-	userId: number,
-	memoryId?: string,
-) => {
+export const saveMemory = async (text: string, userId: number, memoryId?: string) => {
 	const memory = await loadMemory(userId);
 	if (!memoryId) {
 		memory[generateUUID()] = text;
@@ -72,10 +68,7 @@ export const saveMemory = async (
 	}
 
 	// 记忆容量检测
-	const memoryWords = Object.values(memory).reduce(
-		(acc, value) => acc + value.length,
-		0,
-	);
+	const memoryWords = Object.values(memory).reduce((acc, value) => acc + value.length, 0);
 	if (memoryWords > config.etc.budgetOfUserMemory) {
 		throw new Error(
 			`用户${userId}的记忆容量超出上限（${memoryWords}/${config.etc.budgetOfUserMemory}字），请考虑：\n1. 精简历史记忆中的冗余信息\n2. 清理过时记忆\n提示：<memory>标签内的信息已按时间顺序排列`,
@@ -107,10 +100,7 @@ export const deleteMemory = async (userId: number, memoryId: string) => {
  * @param query 要搜索的记忆内容（还未实现，以后手写BM25）
  * @remarks 不抛异常；即使搜索失败也会注入占位记忆，保证模型始终能看到<memory>消息
  */
-export const injectMemory = async (
-	messages: Message[],
-	userId: number | number[],
-) => {
+export const injectMemory = async (messages: Message[], userId: number | number[]) => {
 	const usersMemory: UsersMemory = {};
 
 	const userIds = Array.isArray(userId) ? userId : [userId];
@@ -134,8 +124,7 @@ export const injectMemory = async (
  */
 export const deleteInjectedMemory = (messages: Message[]) => {
 	const index = messages.findLastIndex(
-		(message) =>
-			typeof message.content === "string" && hasXmlTag(message.content, "memory"),
+		(message) => typeof message.content === "string" && hasXmlTag(message.content, "memory"),
 	);
 	if (index !== -1) {
 		messages.splice(index, 1);
@@ -192,10 +181,7 @@ export const collectMemories = async (dyingMessages: Message[]) => {
 	// + 用户指令
 	const instructionMessage: Message = {
 		role: "user",
-		content: createXMLText(
-			"system-reminder",
-			"请根据系统提示词，开始记忆采集任务",
-		),
+		content: createXMLText("system-reminder", "请根据系统提示词，开始记忆采集任务"),
 	};
 	wipMessages.push(instructionMessage);
 
