@@ -94,7 +94,6 @@ export const generateContent = async (
 					if (fallbackModel) {
 						logger(`${model.model}不可用，已轮换为${fallbackModel.model}`);
 						model = fallbackModel;
-						modelRef.current = fallbackModel;
 						continue retry;
 					}
 					// 实在没招了才抛异常
