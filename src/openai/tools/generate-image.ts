@@ -4,6 +4,7 @@ import { array, number, object, optional, safeParse, string } from "valibot";
 import config from "@/utils/config";
 import { sendGroupMessage } from "@/onebot/utils/http";
 import { urlToImageSegment } from "@/onebot/utils/segment";
+import { uploadToWebdav } from "@/utils/webdav";
 
 // 真正要用的只有图片地址，其余都是元信息和账单，缺了也不耽误取图，所以一律optional
 const ResponseSchema = object({
@@ -71,7 +72,14 @@ export default defineTool(
 		}
 		usage && logger("生成了一张图片，消耗", usage);
 
-		await sendGroupMessage(groupId, [urlToImageSegment(url)]);
-		return `生成了一张图片：${url}\n已经发送给用户，你可以和TA继续对话，或者调用skip_reply就此打住`;
+		// 上传到webdav
+		const [error2, webdavUrl] = await to(uploadToWebdav(url, { filename: `agnes-generated-${Date.now()}.png` }));
+		if (error2) {
+			logger(`图片未能上传到WebDav：${error2.message}`);
+		}
+
+		const finalUrl = webdavUrl || url;
+		await sendGroupMessage(groupId, [urlToImageSegment(finalUrl)]);
+		return `生成了一张图片：${finalUrl}\n已经发送给用户，你可以和TA继续对话，或者调用skip_reply就此打住`;
 	},
 );
