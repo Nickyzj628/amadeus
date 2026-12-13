@@ -1,5 +1,5 @@
 import { ensureAudioFormat } from "@/utils/ffmpeg";
-import { compressImage } from "@/utils/util";
+import { compressImage } from "@/utils/image";
 import { checkSameFileName, uploadToWebdav } from "@/utils/webdav";
 import {
 	type AudioSegment,
