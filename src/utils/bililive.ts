@@ -109,18 +109,20 @@ const checkAndSend = async () => {
 	const livedRooms = result.filter((room) => room.live_status === 1);
 	for (const room of livedRooms) {
 		let action = "";
+		let isChangeCover = false;
 		if (room.changedField === "live_status") {
 			action = "播了";
 		} else if (room.changedField === "title") {
 			action = "换标题了";
 		} else if (room.changedField === "cover_from_user") {
 			action = "换封面了";
+			isChangeCover = true;
 		}
 
 		// const imgUrl = room.keyframe || room.cover_from_user || room.face;
 		const roomUrl = `https://live.bilibili.com/${room.short_id || room.room_id}`;
 		const segments = [
-			// imgUrl && urlToImageSegment(imgUrl),
+			isChangeCover && urlToImageSegment(room.cover_from_user),
 			textToSegment(`${room.uname}${action}：${room.title}\n${roomUrl}`),
 		].filter(Boolean) as Segment[];
 
