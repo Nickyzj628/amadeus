@@ -1,30 +1,48 @@
-import fs from "node:fs";
-import path from "node:path";
+import config from "@/utils/config";
+import { get } from "@/utils/util";
 import { estimateTextTokens } from "@nickyzj2023/ai";
 import { logger } from "@nickyzj2023/utils";
-import { get } from "@/utils/util";
-import config from "@/utils/config";
+import fs from "node:fs";
+import path from "node:path";
 
-const PROMPTS_DIR = path.resolve("src/prompts");
+let dir: string | undefined;
+const cache = new Map<string, string>();
 
-const promptCache = new Map<string, string>();
+/** 按模块位置定位提示词目录，不依赖启动时的工作目录 */
+const getPromptsDir = () => {
+	if (dir) {
+		return dir;
+	}
+
+	const candidates = [
+		// 生产环境：dist/index.mjs所在目录下的prompts
+		path.resolve(import.meta.dirname, "prompts"),
+		// 开发环境：src/utils/prompt.ts往上找到src/prompts
+		path.resolve(import.meta.dirname, "../prompts"),
+	];
+	dir = candidates.find((dir) => fs.existsSync(dir));
+	if (!dir) {
+		throw new Error(`找不到提示词目录，已尝试：${candidates.join("、")}`);
+	}
+	return dir;
+};
 
 /** 加载提示词，替换其中的{xxx}变量，首次加载后常驻内存 */
 const loadPrompt = (filename: string): string => {
-	const cached = promptCache.get(filename);
+	const cached = cache.get(filename);
 	if (cached) {
 		return cached;
 	}
 
 	const prompt = fs
-		.readFileSync(path.join(PROMPTS_DIR, `${filename}.md`), "utf-8")
+		.readFileSync(path.join(getPromptsDir(), `${filename}.md`), "utf-8")
 		.replace(/\{[^}]+\}/g, (match) => {
 			const path = match.slice(1, -1);
 			const value = get(config, path);
 			return String(value || match);
 		});
 	logger(`载入提示词：${filename}（~${estimateTextTokens(prompt)}tokens）`);
-	promptCache.set(filename, prompt);
+	cache.set(filename, prompt);
 	return prompt;
 };
 
