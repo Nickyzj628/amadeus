@@ -12,6 +12,7 @@ import {
 import { getForwardMessage, getMessage, getRecord } from "@/onebot/utils/http";
 import { logger, to } from "@nickyzj2023/utils";
 import { visionToText } from "../openai/utils/generate-content";
+import { readFile } from "node:fs/promises";
 
 export const stringifyImageSegment = async (
 	segment: ImageSegment,
@@ -32,7 +33,7 @@ export const stringifyImageSegment = async (
 		return base64;
 	}
 
-	// 对于纯语言模型，使用多模态翻译后的自然语言
+	// 2. 对于纯语言模型，使用多模态翻译后的自然语言
 	const [error2, text] = await to(visionToText(base64));
 	if (error2) {
 		logger(`图片翻译失败：${error2.message}`);
@@ -66,7 +67,10 @@ export const stringifyVideoSegment = async (segment: VideoSegment) => {
 	return text;
 };
 
-export const stringifyAudioSegment = async (segment: AudioSegment) => {
+export const stringifyAudioSegment = async (
+	segment: AudioSegment,
+	options?: { hasAudioModality?: boolean },
+) => {
 	let { file: filename } = segment.data;
 	const fallbackItem = "（无法识别音频）";
 
@@ -96,6 +100,13 @@ export const stringifyAudioSegment = async (segment: AudioSegment) => {
 			return fallbackItem;
 		}
 		webdavUrl = url;
+	}
+
+	// 5. 对于多模态，直接使用base64
+	if (options?.hasAudioModality) {
+		// 此时已经确保record.file是本地wav文件了，直接读
+		const base64 = await readFile(record.file, "base64");
+		return `data:audio/${format};base64,${base64}`;
 	}
 
 	// 5. 使用多模态翻译后的音频描述

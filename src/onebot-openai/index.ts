@@ -123,13 +123,18 @@ export const onebotToOpenAI = async (
 
 	/**
 	 * 解析消息段数组
+	 * 越高频的消息类型，if语句越靠前
 	 */
 	for (const segment of e.message) {
+		// @某人
+		if (isAtSegment(segment)) {
+			mentionedUserIds.push(segment.data.qq);
+		}
 		// 文字
 		if (isTextSegment(segment)) {
 			bodyItems.push(segment.data.text);
 		}
-		// 图片
+		// 图片：转成base64/自然语言
 		else if (isImageSegment(segment)) {
 			imageItems.push(
 				await stringifyImageSegment(segment, {
@@ -137,25 +142,25 @@ export const onebotToOpenAI = async (
 				}),
 			);
 		}
-		// 视频
+		// 音频：转成wav -> 转成base64 / 上传到WebDAV、转译成自然语言
+		else if (isAudioSegment(segment)) {
+			audioItems.push(
+				await stringifyAudioSegment(segment, {
+					hasAudioModality: modalities?.includes("audio"),
+				}),
+			);
+		}
+		// 视频：上传到WebDAV -> 转译成自然语言
 		else if (isVideoSegment(segment)) {
 			videoItems.push(await stringifyVideoSegment(segment));
 		}
-		// 音频
-		else if (isAudioSegment(segment)) {
-			audioItems.push(await stringifyAudioSegment(segment));
-		}
-		// @某人
-		else if (isAtSegment(segment)) {
-			mentionedUserIds.push(segment.data.qq);
-		}
-		// 合并转发
+		// 合并转发：递归平铺后加上is_quoted属性
 		else if (isForwardSegment(segment)) {
 			for (const quotedEvent of await forwardSegmentToEvents(segment, e)) {
 				quotedMessages.push(...(await onebotToOpenAI(quotedEvent, { isQuoted: true })));
 			}
 		}
-		// 回复
+		// 回复：递归平铺后加上is_quoted属性
 		else if (isReplySegment(segment)) {
 			const [error, repliedEvent] = await to(replySegmentToEvent(segment));
 			if (repliedEvent) {
@@ -164,13 +169,11 @@ export const onebotToOpenAI = async (
 		}
 	}
 
-	/**
-	 * 把散落的消息合并为一个复合数组返回
-	 */
+	// 把不同类型的消息合并为一个复合数组返回
 	return [
-		// 上下文消息
+		// 转发/回复消息
 		...quotedMessages,
-		// 图片消息
+		// 多模态消息
 		...imageItems.map((item) => {
 			const type = checkUrlType(item);
 			const content =
@@ -182,7 +185,6 @@ export const onebotToOpenAI = async (
 						});
 			return contentToMessage(content);
 		}),
-		// 视频消息
 		...videoItems.map((item) => {
 			const type = checkUrlType(item);
 			const content =
@@ -194,7 +196,6 @@ export const onebotToOpenAI = async (
 						});
 			return contentToMessage(content);
 		}),
-		// 音频消息
 		...audioItems.map((item) => {
 			const type = checkUrlType(item);
 			const content =

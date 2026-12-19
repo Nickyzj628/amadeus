@@ -1,5 +1,6 @@
 import { readFile, unlink } from "node:fs/promises";
 import { checkUrlType } from "./util";
+import { to } from "@nickyzj2023/utils";
 
 export const WEBDAV_BASE = "https://u34529.nyat.app:36481/Amadeus";
 export const WEBDAV_LOCAL_BASE = "E:/Storage/Amadeus";
@@ -17,35 +18,32 @@ const EXT_MIME_PAIRS: [string, string][] = [
 	["avi", "video/x-msvideo"],
 ];
 const extToMime = Object.fromEntries(EXT_MIME_PAIRS);
-const mimeToExt = Object.fromEntries(
-	EXT_MIME_PAIRS.map(([ext, mime]) => [mime, ext]),
-);
+const mimeToExt = Object.fromEntries(EXT_MIME_PAIRS.map(([ext, mime]) => [mime, ext]));
 
 /**
- * 检查 WebDAV 上是否已存在同名文件
- * @returns 文件存在时返回文件 URL，否则返回 false
- * @remarks 可能抛出异常
+ * 检查WebDAV上是否已存在同名文件
+ * @returns 文件存在时返回文件URL，否则返回false
+ * @remarks 保证不抛异常
  */
 export const checkSameFileName = async (filename: string) => {
 	const url = `${WEBDAV_BASE}/${filename}`;
-	const response = await fetch(url, { method: "HEAD" });
-
-	if (response.ok) {
-		return url;
+	const [error, response] = await to(fetch(url, { method: "HEAD" }));
+	if (error || !response.ok) {
+		return false;
 	}
-	return false;
+	return url;
 };
 
 /**
- * 上传文件到 WebDAV
+ * 上传文件到WebDAV
  * @param url 本地/网络地址
- * @returns 文件上传后的 WebDAV URL
+ * @returns 文件上传后的WebDAV URL
  * @remarks 可能抛出异常
  */
 export const uploadToWebdav = async (
 	url: string,
 	options?: {
-		/** 指定文件名，默认根据 content-type 自动生成 */
+		/** 指定文件名，默认根据content-type自动生成 */
 		filename?: string;
 		/**
 		 * 上传后是否删除本地源文件
