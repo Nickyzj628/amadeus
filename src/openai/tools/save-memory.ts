@@ -26,7 +26,9 @@ export default defineTool(
 	},
 	async ({ text, memoryId, userId }) => {
 		const [error] = await to(saveMemory(text, userId, memoryId));
-		if (error) return error.message;
+		if (error) {
+			return error.message;
+		}
 
 		return memoryId
 			? `已更新记忆${memoryId}`

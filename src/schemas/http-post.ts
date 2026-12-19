@@ -246,47 +246,57 @@ export const GroupMessageEventSchema = object({
 export type GroupMessageEvent = InferOutput<typeof GroupMessageEventSchema>;
 
 /**
- * 大多数事件所需的最小 event 属性
+ * 大多数事件所需的最小event属性
  */
 export type MinimalMessageEvent = {
 	sender: Sender;
 	message: Segment[];
 };
 
+export const MinimalMessageEventSchema = object({
+	sender: SenderSchema,
+	message: array(SegmentSchema),
+});
+
 /**
  * 转发消息事件，和GroupMessageEventSchema的主要区别在于：
  * 1. 没有self_id
  * 2. message => content
  */
-export const ForwardMessageEventSchema = object({
-	/** 消息段数组 */
-	content: pipe(
-		array(SegmentSchema),
-		// 过滤不支持的消息段类型和空文本消息
-		transform((segments) =>
-			segments.filter((segment) => {
-				if (isTextSegment(segment)) {
-					segment.data.text = normalizeText(segment.data.text);
-					return segment.data.text !== "";
-				}
-				if (isMiniProgramSegment(segment)) {
-					segment.data.data = JSON.parse(segment.data.data);
-					return true;
-				}
-				return (
-					isImageSegment(segment) ||
-					isVideoSegment(segment) ||
-					isAudioSegment(segment) ||
-					isAtSegment(segment) ||
-					isReplySegment(segment) ||
-					isForwardSegment(segment)
-				);
-			}),
-		),
-	),
-	/** 发送人信息 */
-	sender: SenderSchema,
-	/** 事件发生的时间戳（秒） */
-	time: number(),
-});
+// export const ForwardMessageEventSchema = object({
+// 	/** 消息段数组 */
+// 	content: pipe(
+// 		array(SegmentSchema),
+// 		// 过滤不支持的消息段类型和空文本消息
+// 		transform((segments) =>
+// 			segments.filter((segment) => {
+// 				if (isTextSegment(segment)) {
+// 					segment.data.text = normalizeText(segment.data.text);
+// 					return segment.data.text !== "";
+// 				}
+// 				if (isMiniProgramSegment(segment)) {
+// 					segment.data.data = JSON.parse(segment.data.data);
+// 					return true;
+// 				}
+// 				return (
+// 					isImageSegment(segment) ||
+// 					isVideoSegment(segment) ||
+// 					isAudioSegment(segment) ||
+// 					isAtSegment(segment) ||
+// 					isReplySegment(segment) ||
+// 					isForwardSegment(segment)
+// 				);
+// 			}),
+// 		),
+// 	),
+// 	/** 发送人信息 */
+// 	sender: SenderSchema,
+// 	/** 事件发生的时间戳（秒） */
+// 	time: number(),
+// });
+
+/**
+ * 转发消息事件，换成NeroNet后结构===MinimalMessageEventSchema
+ */
+export const ForwardMessageEventSchema = MinimalMessageEventSchema;
 export type ForwardMessageEvent = InferOutput<typeof ForwardMessageEventSchema>;

@@ -6,7 +6,7 @@ import {
 	compactStr,
 	createXMLText,
 	extractXmlTagContent,
-	hasXmlTag,
+	hasXMLTag,
 	logger,
 } from "@nickyzj2023/utils";
 import { contentToMessage } from "../../onebot-openai";
@@ -63,6 +63,8 @@ export const saveMemory = async (text: string, userId: number, memoryId?: string
 	const memory = await loadMemory(userId);
 	if (!memoryId) {
 		memory[generateUUID()] = text;
+	} else if (memoryId && !memory[memoryId]) {
+		throw new Error(`提供了不存在的memoryId：${memoryId}`);
 	} else {
 		memory[memoryId] = text;
 	}
@@ -124,7 +126,7 @@ export const injectMemory = async (messages: Message[], userId: number | number[
  */
 export const deleteInjectedMemory = (messages: Message[]) => {
 	const index = messages.findLastIndex(
-		(message) => typeof message.content === "string" && hasXmlTag(message.content, "memory"),
+		(message) => typeof message.content === "string" && hasXMLTag(message.content, "memory"),
 	);
 	if (index !== -1) {
 		messages.splice(index, 1);

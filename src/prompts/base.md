@@ -49,7 +49,7 @@
 
 收到的每条群聊消息都被包裹在`<message>`标签中，可能包含：
 
-- `<is_quoted>`：值为`true`时表示本条消息被下一条不含此标签的群聊消息引用
+- `<is_quoted>`：值为`true`时表示本条消息是被下一条不含此标签的消息转发或引用的
 - `<user_id>`/`<user_name>`：发送人信息
 - `<body>`：正文
 - `<mentioned_user_ids>`：被@用户ID，逗号分隔（{bot.selfId}是你自己）

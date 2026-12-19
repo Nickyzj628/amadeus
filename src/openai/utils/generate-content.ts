@@ -92,8 +92,9 @@ export const generateContent = async (
 					// 在config.json里轮换相同模态的模型，然后重试
 					const fallbackModel = findNextModelByModality(model);
 					if (fallbackModel) {
-						logger(`${model.model}不可用，已轮换为${fallbackModel.model}`);
+						logger(`${model.model}不可用，已轮换为${fallbackModel.model}（${e.message}）`);
 						model = fallbackModel;
+						modelRef.current = fallbackModel;
 						continue retry;
 					}
 					// 实在没招了才抛异常

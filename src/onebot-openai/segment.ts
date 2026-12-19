@@ -116,7 +116,8 @@ export const forwardSegmentToEvents = async (segment: ForwardSegment, e: Minimal
 	const forwardMessages = await getForwardMessage(segment.data.id);
 
 	// 把ForwardMessageEvent伪造成MinimalMessageEvent，统一数据结构
-	return forwardMessages.map((fme) => ({ ...e, ...fme, message: fme.content }));
+	// 20261215：换成NeroNet后数据结构已经和GroupMessageEventSchema一样了
+	return forwardMessages.map((fme) => ({ ...e, ...fme }));
 };
 
 /**

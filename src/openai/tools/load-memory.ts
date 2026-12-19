@@ -16,6 +16,8 @@ export default defineTool(
 		if (!um) {
 			return `不存在用户${userId}的记忆`;
 		}
-		return buildMemoryMessage({ userId: um });
+		return Object.entries(um)
+			.map(([id, content]) => `${id}: ${content}`)
+			.join("\n");
 	},
 );

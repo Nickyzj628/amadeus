@@ -1,6 +1,6 @@
 # amadeus
 
-男生自用全新QQ群聊机器人，基于[LLBot](https://luckylillia.com/)/[SnowLuma](https://snowluma.github.io/)
+男生自用全新QQ群聊机器人，基于[LLBot](https://luckylillia.com/)/[SnowLuma](https://snowluma.github.io/)/[NeroNet](https://github.com/RinkaSK/NeroNet)
 
 ### 安装LLBot
 
@@ -25,3 +25,11 @@
 在[控制台](http://127.0.0.1:3080/config)里配置OneBot协议端的HTTP和HTTP POST服务
 
 还是在[控制台](http://127.0.0.1:3080/processes)里给已登录的QQ客户端注入SnowLuma
+
+### LLBot连不上的备用方案（NeroNet）
+
+出门右转[NeroNet快速开始](https://github.com/RinkaSK/NeroNet#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)
+
+在[控制台](http://127.0.0.1:5099/config)里配置OneBot协议端的HTTP和HTTP POST服务
+
+还是在[控制台](http://127.0.0.1:5099/processes)里给已登录的QQ客户端注入NeroNet

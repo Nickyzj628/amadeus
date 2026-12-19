@@ -11,7 +11,7 @@ import {
 } from "@/schemas/http-post";
 import { modelRef } from "@/openai/utils/model";
 import type { ContentPart, Message } from "@nickyzj2023/ai";
-import { createXMLText } from "@nickyzj2023/utils";
+import { createXMLText, to } from "@nickyzj2023/utils";
 import {
 	forwardSegmentToEvents,
 	replySegmentToEvent,
@@ -152,12 +152,12 @@ export const onebotToOpenAI = async (
 		// 合并转发
 		else if (isForwardSegment(segment)) {
 			for (const quotedEvent of await forwardSegmentToEvents(segment, e)) {
-				quotedMessages.push(...(await onebotToOpenAI(quotedEvent)));
+				quotedMessages.push(...(await onebotToOpenAI(quotedEvent, { isQuoted: true })));
 			}
 		}
 		// 回复
 		else if (isReplySegment(segment)) {
-			const repliedEvent = await replySegmentToEvent(segment);
+			const [error, repliedEvent] = await to(replySegmentToEvent(segment));
 			if (repliedEvent) {
 				quotedMessages.push(...(await onebotToOpenAI(repliedEvent, { isQuoted: true })));
 			}
