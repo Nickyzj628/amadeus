@@ -1,7 +1,7 @@
 import config from "@/utils/config";
 import { compact, type Message } from "@nickyzj2023/ai";
 import { extractXmlTagContent, logger } from "@nickyzj2023/utils";
-import { SUMMARIZE_PROMPT } from "../../utils/prompt";
+import { getSummarizePrompt } from "../../utils/prompt";
 import { modelRef } from "../utils/model";
 
 /**
@@ -56,7 +56,7 @@ export const summarizeNDay = async (
 	// 3. 压缩
 	await compact.summarizeMessages(compressible, {
 		model: modelRef.current,
-		systemPrompt: SUMMARIZE_PROMPT,
+		systemPrompt: getSummarizePrompt(),
 		beforeSummarize: options?.beforeSummarize,
 	});
 

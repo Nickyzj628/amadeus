@@ -12,7 +12,7 @@ import {
 } from "@nickyzj2023/ai";
 import { compactStr, createXMLText, logger } from "@nickyzj2023/utils";
 import { contentToMessage, urlToContentPart } from "../../onebot-openai";
-import { IDENTITY_ANCHOR, VISION_UNDERSTANDING_PROMPT } from "../../utils/prompt";
+import { getIdentityAnchorPrompt, getVisionUnderstandingPrompt } from "../../utils/prompt";
 
 /**
  * 传入OpenAI API兼容的messages数组，返回大模型最终回复内容
@@ -50,7 +50,7 @@ export const generateContent = async (
 	) {
 		messages.splice(userMessageIndex, 0, {
 			role: "system",
-			content: createXMLText("system-reminder", IDENTITY_ANCHOR),
+			content: createXMLText("system-reminder", getIdentityAnchorPrompt()),
 		});
 	}
 
@@ -152,7 +152,7 @@ export const visionToText = async (url: string, type: "image" | "video" | "audio
 		[
 			contentToMessage([
 				urlToContentPart(url, { type }),
-				{ type: "text", text: VISION_UNDERSTANDING_PROMPT },
+				{ type: "text", text: getVisionUnderstandingPrompt() },
 			]),
 		],
 		{ model: visionModel, lineCountLimit: Infinity },

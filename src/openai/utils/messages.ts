@@ -2,7 +2,7 @@ import config from "@/utils/config";
 import { loadJSON, saveJSON } from "@/utils/db";
 import type { Message } from "@nickyzj2023/ai";
 import { createXMLText, logger } from "@nickyzj2023/utils";
-import { SYSTEM_PROMPT } from "../../utils/prompt";
+import { getSystemPrompt } from "../../utils/prompt";
 import { modelRef } from "./model";
 
 const groupMessagesMap = new Map<number, Message[]>();
@@ -21,11 +21,11 @@ export const loadMessages = async (
 		whenEmpty = () => [
 			{
 				role: "system",
-				content: SYSTEM_PROMPT,
+				content: getSystemPrompt(),
 			},
 		],
 		whenLoadFromLocal = (messages: Message[]) => {
-			messages[0]!.content = SYSTEM_PROMPT;
+			messages[0]!.content = getSystemPrompt();
 			messages.push({
 				role: "user",
 				content: createXMLText(

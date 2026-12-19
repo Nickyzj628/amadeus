@@ -10,7 +10,7 @@ import {
 	logger,
 } from "@nickyzj2023/utils";
 import { contentToMessage } from "../../onebot-openai";
-import { COLLECT_MEMORIES_PROMPT } from "../../utils/prompt";
+import { getCollectMemoriesPrompt } from "../../utils/prompt";
 import deleteMemoryTool from "../tools/delete-memory";
 import saveMemoryTool from "../tools/save-memory";
 import skipReply from "../tools/skip-reply";
@@ -166,7 +166,7 @@ export const collectMemories = async (dyingMessages: Message[]) => {
 
 	// 上下文 = 系统提示词 + 便于采集记忆的历史消息
 	const wipMessages: Message[] = [
-		{ role: "system", content: COLLECT_MEMORIES_PROMPT },
+		{ role: "system", content: getCollectMemoriesPrompt() },
 		...collectable,
 	];
 

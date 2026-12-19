@@ -2,7 +2,7 @@ import type { GroupMessageEvent } from "@/schemas/http-post";
 import config from "@/utils/config";
 import { compact, type Message, type Usage } from "@nickyzj2023/ai";
 import { to } from "@nickyzj2023/utils";
-import { SUMMARIZE_PROMPT } from "../../utils/prompt";
+import { getSummarizePrompt } from "../../utils/prompt";
 import { collectMemories, deleteInjectedMemory } from "../utils/memory";
 import { modelRef } from "../utils/model";
 import { summarizeNDay } from "./compact";
@@ -36,7 +36,10 @@ export const afterLLM = async (
 			usage,
 			...config.etc,
 			summarizeOptions: {
-				systemPrompt: SUMMARIZE_PROMPT,
+				// 用getter让提示词只在真正触发总结时才加载
+				get systemPrompt() {
+					return getSummarizePrompt();
+				},
 				beforeSummarize: collectMemories,
 			},
 		}),
