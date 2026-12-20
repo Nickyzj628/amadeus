@@ -66,15 +66,13 @@ flowchart TB
 
 使用LLBot登录机器人QQ后，在Bot配置栏目下启用OneBot 11，及其HTTP和HTTP POST服务，随意填写它们的端口号并记好
 
-### 配置环境变量、模型、MCP、...
+### 运行本项目
 
-将dist目录下的`config.example.json`改名为`config.json`后填写配置
-
-建议用VSCode等IDE打开配置文件，鼠标移到字段名上可以看到类型提示
-
-### 运行:
-
-`./run.bat`
+1. 在Releases里下载压缩包、解压
+2. 进到dist目录，把`config.example.json`改名为`config.json`
+	- 按需填写OneBot端口、模型、MCP等配置
+    - 建议用VSCode等IDE打开配置文件，鼠标移到字段名上可以看到类型提示！
+3. 双击run.bat运行
 
 ### LLBot连不上的备用方案（SnowLuma）
 

@@ -1,6 +1,7 @@
 @echo off
 title amadeus
 
-node dist/index.mjs
+cd /d "%~dp0"
+node "%~dp0dist\index.mjs"
 
 pause
