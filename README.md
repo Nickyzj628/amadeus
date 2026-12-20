@@ -43,7 +43,7 @@ flowchart TB
         passive --> injectMemory
         injectMemory --> llm["上下文交给模型生成回复<br/>模仿真人群友分段延时发出"]
         llm --> collectMem["<b>⑥ 收尾：整理记忆</b><br/>采集值得记忆的点<br/>新增/更新/删除用户记忆"]
-        collectMem --> tidy["整理上下文<br/>删除注入的临时记忆<br/>压缩N天前的消息<br/>精简工具调用结果<br/>精简图片/音频/视频消息"]
+        collectMem --> tidy["⑦ 收尾：整理上下文<br/>删除注入的临时记忆<br/>压缩N天前的消息<br/>精简工具调用结果<br/>精简图片/音频/视频消息"]
         tidy --> save["保存上下文到<br/>data/group/群号.json"]
     end
 
