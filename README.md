@@ -18,7 +18,7 @@ flowchart TB
         pre -->|"命中"| direct["直接发送处理结果<br/>并记入上下文"]
         pre -->|"未命中"| convert
 
-        subgraph convert["③ OneBot消息→OpenAI兼容消息数组"]
+        subgraph convert["<b>③ OneBot消息→OpenAI兼容消息数组<b>"]
             direction TB
             subgraph rows["遍历消息段，按类型分派"]
                 direction LR
@@ -33,17 +33,17 @@ flowchart TB
             rows --> example["<b>最终消息content示例</b><br/>&amp;lt;message&amp;gt;<br/>　&amp;lt;user_name&amp;gt;群友&amp;lt;/user_name&amp;gt;<br/>　&amp;lt;body&amp;gt;文本内容&amp;lt;/body&amp;gt;<br/>&amp;lt;/message&amp;gt;"]
         end
 
-        convert --> atCheck{"④ @机器人？"}
+        convert --> atCheck{"<b>④ @机器人？<b>"}
         atCheck -->|"是"| active["主动回复机制<br/>最多4行，@发送人"]
         atCheck -->|"否"| passiveCheck{"被动回复？"}
         passiveCheck -->|"是，极小概率"| passive["被动回复机制<br/>最多1行，不@发送人"]
         passiveCheck -->|"否"| skip["跳过本条消息"]
 
-        active --> injectMemory["⑤ 注入当前发言者的记忆<br/>到上下文末尾"]
+        active --> injectMemory["<b>⑤ 注入当前发言者的记忆<b><br/>到上下文末尾"]
         passive --> injectMemory
         injectMemory --> llm["上下文交给模型生成回复<br/>模仿真人群友分段延时发出"]
         llm --> collectMem["<b>⑥ 收尾：整理记忆</b><br/>采集值得记忆的点<br/>新增/更新/删除用户记忆"]
-        collectMem --> tidy["⑦ 收尾：整理上下文<br/>删除注入的临时记忆<br/>压缩N天前的消息<br/>精简工具调用结果<br/>精简图片/音频/视频消息"]
+        collectMem --> tidy["<b>⑦ 收尾：整理上下文<b><br/>删除注入的临时记忆<br/>压缩N天前的消息<br/>精简工具调用结果<br/>精简图片/音频/视频消息"]
         tidy --> save["保存上下文到<br/>data/group/群号.json"]
     end
 
