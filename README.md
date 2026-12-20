@@ -12,9 +12,9 @@ flowchart TB
 
     subgraph project["本项目做的事（amadeus）"]
         direction TB
-        loadCtx["<b>① 加载上下文</b><br/>内存里有当前群号的上下文？<br/>有→直接用<br/>无→从硬盘读<br/>并用最新角色卡刷新系统提示词"]
+        loadCtx["<b>① 加载上下文</b><br/>内存里有当前群号的上下文？<br/>有→直接用<br/>无→从硬盘读<br/>并用角色卡刷新系统提示词"]
         loadCtx --> pre
-        pre["<b>② 预处理：能否不调用模型直接回复？</b><br/>B站链接解析/以后加更多功能..."]
+        pre["<b>② 预处理：能否不调用模型直接回复？</b><br/>B站链接解析/更多功能..."]
         pre -->|"命中"| direct["直接发送处理结果<br/>并记入上下文"]
         pre -->|"未命中"| convert
 
@@ -30,7 +30,7 @@ flowchart TB
                 forward["合并转发"] --> forwardWay["展开为引用消息"]
                 reply["回复"] --> replyWay["展开被回复消息"]
             end
-            rows --> example["<b>最终消息content示例</b><br/>&amp;lt;message&amp;gt;<br/>　&amp;lt;user_name&amp;gt;群友&amp;lt;/user_name&amp;gt;<br/>　&amp;lt;body&amp;gt;文本内容&amp;lt;/body&amp;gt;<br/>&amp;lt;/message&amp;gt;<br/>&amp;lt;image&amp;gt;图片描述&amp;lt;/image&amp;gt;<br/>&amp;lt;video&amp;gt;视频描述&amp;lt;/video&amp;gt;<br/>&amp;lt;audio&amp;gt;音频描述&amp;lt;/audio&amp;gt;"]
+            rows --> example["<b>最终消息content示例</b><br/>&amp;lt;message&amp;gt;<br/>　&amp;lt;user_name&amp;gt;群友&amp;lt;/user_name&amp;gt;<br/>　&amp;lt;body&amp;gt;文本内容&amp;lt;/body&amp;gt;"]
         end
 
         convert --> atCheck{"④ @机器人？"}
@@ -42,8 +42,8 @@ flowchart TB
         active --> injectMemory["⑤ 注入当前发言者的记忆<br/>到上下文末尾"]
         passive --> injectMemory
         injectMemory --> llm["上下文交给模型生成回复<br/>模仿真人群友分段延时发出"]
-        llm --> collectMem["<b>⑥ 收尾：整理记忆</b><br/>总结前从待压缩消息中采集记忆点<br/>自动新增/更新/删除用户记忆"]
-        collectMem --> tidy["整理上下文<br/>删除注入的临时记忆<br/>压缩N天前的消息<br/>通用压缩方案：<br/>· 精简工具调用结果<br/>· 精简图片/音频/视频消息"]
+        llm --> collectMem["<b>⑥ 收尾：整理记忆</b><br/>采集值得记忆的点<br/>新增/更新/删除用户记忆"]
+        collectMem --> tidy["整理上下文<br/>删除注入的临时记忆<br/>压缩N天前的消息<br/>精简工具调用结果<br/>精简图片/音频/视频消息"]
         tidy --> save["保存上下文到<br/>data/group/群号.json"]
     end
 
