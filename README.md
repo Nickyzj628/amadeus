@@ -30,7 +30,7 @@ flowchart TB
                 forward["合并转发"] --> forwardWay["展开为引用消息"]
                 reply["回复"] --> replyWay["展开被回复消息"]
             end
-            rows --> example["<b>最终消息content示例</b><br/>&amp;lt;message&amp;gt;<br/>　&amp;lt;user_name&amp;gt;群友&amp;lt;/user_name&amp;gt;<br/>　&amp;lt;body&amp;gt;文本内容&amp;lt;/body&amp;gt;"]
+            rows --> example["<b>最终消息content示例</b><br/>&amp;lt;message&amp;gt;<br/>　&amp;lt;user_name&amp;gt;群友&amp;lt;/user_name&amp;gt;<br/>　&amp;lt;body&amp;gt;文本内容&amp;lt;/body&amp;gt;<br/>&amp;lt;/message&amp;gt;"]
         end
 
         convert --> atCheck{"④ @机器人？"}
