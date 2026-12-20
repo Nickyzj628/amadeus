@@ -4,7 +4,8 @@ import { setupSystemProxy } from "@nickyzj2023/utils/node";
 import { safeParse } from "valibot";
 import { startBiliLiveTimer } from "./utils/bililive";
 import config, { checkRequiredConfig } from "./utils/config";
-import { createApp, serve } from "./utils/http-server";
+import { serve } from "@hono/node-server";
+import { Hono } from "hono";
 import { afterToolResult, beforeLLM, beforeToolCall } from "./onebot/before-llm";
 import { GroupMessageEventSchema, isAtSelfSegment } from "./schemas/http-post";
 import { makeReplyBody, replyLikeHuman } from "./onebot/utils/action";
@@ -18,7 +19,7 @@ import { loadMessages, saveMessages } from "./openai/utils/messages";
 checkRequiredConfig();
 setupSystemProxy();
 
-const app = createApp();
+const app = new Hono();
 
 // OneBot协议端发消息到POST 127.0.0.1:{config.onebotHttpPostPort}/
 app.post("/", async (c) => {
@@ -131,7 +132,10 @@ app.post("/", async (c) => {
 });
 
 // 启动HTTP服务器
-const server = serve(app, config.bot.onebotHttpPostPort);
+const server = serve({
+	fetch: app.fetch,
+	port: config.bot.onebotHttpPostPort,
+});
 server.on("listening", () => {
 	logger("服务器已启动", server.address());
 });
