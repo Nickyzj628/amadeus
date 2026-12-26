@@ -1,5 +1,6 @@
 import {
 	array,
+	boolean,
 	description,
 	type InferOutput,
 	integer,
@@ -76,6 +77,32 @@ export const ConfigSchema = strictObject({
 		description(
 			"模型列表，需满足：兼容OpenAI API请求格式；至少有一个能理解图片；最好支持工具调用",
 		),
+	),
+	relay: pipe(
+		strictObject({
+			enabled: pipe(boolean(), description("是否把config.json里配置的模型对外暴露，变成“模型中转站”")),
+			port: pipe(
+				number(),
+				integer(),
+				minValue(1),
+				maxValue(65535),
+				description("模型中转服务的端口号"),
+			),
+			masterPassword: pipe(
+				string(),
+				description("中转服务的主密码，必填，否则config.json里的模型密钥会被滥用！！！！！"),
+			),
+			ssl: optional(
+				pipe(
+					strictObject({
+						cert: pipe(string(), description("SSL证书文件（.pem/.crt）本地路径")),
+						key: pipe(string(), description("SSL私钥文件（.key）本地路径")),
+					}),
+					description("SSL证书配置（可选），配置后启用HTTPS"),
+				),
+			),
+		}),
+		description("模型中转服务配置"),
 	),
 	apiKeys: pipe(
 		strictObject({

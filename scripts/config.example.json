@@ -28,6 +28,15 @@
 		"uids": [63231, 433351, 1340190821],
 		"groupIds": [1234567890]
 	},
+	"relay": {
+		"enabled": false,
+		"port": 11434,
+		"masterPassword": "中转服务的主密码，必填，否则config.json里的模型密钥会被滥用！！！！！",
+		"ssl": {
+			"cert": "启用HTTPS时填写SSL证书本地路径，否则请移除ssl对象",
+			"key": "启用HTTPS时填写SSL私钥本地路径，否则请移除ssl对象"
+		}
+	},
 	"etc": {
 		"maxActiveGroupCount": 3,
 		"replyProbabilityNotAt": 0.02,

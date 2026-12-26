@@ -1,27 +1,28 @@
+import { serve } from "@hono/node-server";
 import type { Usage } from "@nickyzj2023/ai";
 import { extractErrorMessage, logger, to } from "@nickyzj2023/utils";
 import { setupSystemProxy } from "@nickyzj2023/utils/node";
-import { safeParse } from "valibot";
-import { startBiliLiveTimer } from "./utils/bililive";
-import config, { checkRequiredConfig } from "./utils/config";
-import { serve } from "@hono/node-server";
 import { Hono } from "hono";
+import { safeParse } from "valibot";
+import { onebotToOpenAI } from "./onebot-openai";
 import { afterToolResult, beforeLLM, beforeToolCall } from "./onebot/before-llm";
-import { GroupMessageEventSchema, isAtSelfSegment } from "./schemas/http-post";
 import { makeReplyBody, replyLikeHuman } from "./onebot/utils/action";
 import { sendGroupMessage } from "./onebot/utils/http";
 import { afterLLM } from "./openai/after-llm";
-import { onebotToOpenAI } from "./onebot-openai";
 import { generateContent } from "./openai/utils/generate-content";
 import { injectMemory } from "./openai/utils/memory";
 import { loadMessages, saveMessages } from "./openai/utils/messages";
+import { startRelayServer } from "./relay";
+import { GroupMessageEventSchema, isAtSelfSegment } from "./schemas/http-post";
+import { startBiliLiveTimer } from "./utils/bililive";
+import config, { checkRequiredConfig } from "./utils/config";
 
 checkRequiredConfig();
 setupSystemProxy();
 
 const app = new Hono();
 
-// OneBot协议端发消息到POST 127.0.0.1:{config.onebotHttpPostPort}/
+// 在POST 127.0.0.1:{config.bot.onebotHttpPostPort}接收OneBot协议端的消息
 app.post("/", async (c) => {
 	// 跳过无法处理的消息类型
 	const body = await c.req.json();
@@ -131,14 +132,17 @@ app.post("/", async (c) => {
 	return c.body(null, 204);
 });
 
-// 启动HTTP服务器
+// 启动OneBot HTTP POST服务器
 const server = serve({
 	fetch: app.fetch,
 	port: config.bot.onebotHttpPostPort,
 });
 server.on("listening", () => {
-	logger("服务器已启动", server.address());
+	logger("OneBot HTTP POST服务已启动", server.address());
 });
+
+// 启动模型中转服务
+const relayServer = startRelayServer();
 
 // 启动B站直播推送
 const stopBiliLiveTimer = startBiliLiveTimer();
@@ -150,9 +154,14 @@ const onShutdown = async (signal: string) => {
 	await saveMessages();
 	stopBiliLiveTimer();
 
-	server.close(() => {
-		process.exit(0);
-	});
+	let pending = relayServer ? 2 : 1;
+	const onClose = () => {
+		if (--pending === 0) {
+			process.exit(0);
+		}
+	};
+	server.close(onClose);
+	relayServer?.close(onClose);
 };
 process.on("SIGINT", onShutdown);
 process.on("SIGTERM", onShutdown);
