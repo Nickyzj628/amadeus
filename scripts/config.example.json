@@ -25,6 +25,7 @@
 	},
 	"mcpServers": {},
 	"brec": {
+		"enabled": false,
 		"uids": [63231, 433351, 1340190821],
 		"groupIds": [1234567890]
 	},

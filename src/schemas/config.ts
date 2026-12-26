@@ -78,6 +78,27 @@ export const ConfigSchema = strictObject({
 			"模型列表，需满足：兼容OpenAI API请求格式；至少有一个能理解图片；最好支持工具调用",
 		),
 	),
+	apiKeys: pipe(
+		strictObject({
+			tinyfish: optional(pipe(string(), description("TinyFish的免费联网搜索"))),
+			agnes: optional(pipe(string(), description("Agnes的免费文生图"))),
+		}),
+		description("一些工具要求提供的apikey（可选）"),
+	),
+	mcpServers: pipe(
+		record(string(), McpServerSchema),
+		description("远程MCP工具（可选），键名随便取，值是单个MCP服务配置"),
+	),
+	brec: optional(
+		pipe(
+			strictObject({
+				enabled: pipe(boolean(), description("是否启用B站直播推送服务")),
+				uids: pipe(array(number()), description("要订阅哪些UP主的直播，填用户主页上的UID")),
+				groupIds: pipe(array(number()), description("要推送到哪些QQ群")),
+			}),
+			description("B站直播推送服务（可选）"),
+		),
+	),
 	relay: pipe(
 		strictObject({
 			enabled: pipe(boolean(), description("是否把config.json里配置的模型对外暴露，变成“模型中转站”")),
@@ -102,27 +123,7 @@ export const ConfigSchema = strictObject({
 				),
 			),
 		}),
-		description("模型中转服务配置"),
-	),
-	apiKeys: pipe(
-		strictObject({
-			tinyfish: optional(pipe(string(), description("TinyFish的免费联网搜索"))),
-			agnes: optional(pipe(string(), description("Agnes的免费文生图"))),
-		}),
-		description("一些工具要求提供的apikey（可选）"),
-	),
-	mcpServers: pipe(
-		record(string(), McpServerSchema),
-		description("远程MCP工具（可选），键名随便取，值是单个MCP服务配置"),
-	),
-	brec: optional(
-		pipe(
-			strictObject({
-				uids: pipe(array(number()), description("要订阅哪些UP主的直播，填用户主页上的UID")),
-				groupIds: pipe(array(number()), description("要推送到哪些QQ群")),
-			}),
-			description("B站直播通知推送（可选）"),
-		),
+		description("模型中转服务（可选）"),
 	),
 	etc: pipe(
 		strictObject({

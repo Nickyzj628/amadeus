@@ -138,6 +138,10 @@ const checkAndSend = async () => {
 };
 
 export const startBiliLiveTimer = () => {
+	if (!config.brec?.enabled) {
+		return () => {};
+	}
+
 	checkAndSend();
 	const timer = setInterval(() => {
 		checkAndSend();
