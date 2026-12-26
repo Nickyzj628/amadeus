@@ -81,7 +81,7 @@ export const ConfigSchema = strictObject({
 	apiKeys: pipe(
 		strictObject({
 			tinyfish: optional(pipe(string(), description("TinyFish的免费联网搜索"))),
-			agnes: optional(pipe(string(), description("Agnes的免费文生图"))),
+			sensenova: optional(pipe(string(), description("商汤日日新的免费文生图"))),
 		}),
 		description("一些工具要求提供的apikey（可选）"),
 	),

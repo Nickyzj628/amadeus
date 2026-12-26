@@ -29,7 +29,7 @@ export const openaiTools = [
 if (config.apiKeys.tinyfish) {
 	openaiTools.push(webSearch, webFetch);
 }
-if (config.apiKeys.agnes) {
+if (config.apiKeys.sensenova) {
 	openaiTools.push(generateImage);
 }
 
