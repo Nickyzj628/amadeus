@@ -4,7 +4,7 @@ import { array, number, object, optional, safeParse, string } from "valibot";
 import config from "@/utils/config";
 import { sendGroupMessage } from "@/onebot/utils/http";
 import { urlToImageSegment } from "@/onebot/utils/segment";
-import { uploadToWebdav } from "@/utils/webdav";
+import { uploadToSugi } from "@/utils/sugi";
 
 // 真正要用的只有图片地址，其余都是元信息和消耗，缺了也不影响发图，所以一律optional
 const ResponseSchema = object({
@@ -75,10 +75,10 @@ export default defineTool(
 		}
 		usage && logger("生成了一张图片，消耗", usage);
 
-		// 上传到webdav
-		const [error2, webdavUrl] = await to(uploadToWebdav(url, { filename: `sensenova-generated-${Date.now()}.png` }));
+		// 上传到sugi.moe
+		const [error2, webdavUrl] = await to(uploadToSugi(url));
 		if (error2) {
-			logger(`图片未能上传到WebDav：${error2.message}`);
+			logger(`图片未能上传到图床：${error2.message}`);
 		}
 
 		const finalUrl = webdavUrl || url;

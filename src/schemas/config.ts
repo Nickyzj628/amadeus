@@ -80,6 +80,7 @@ export const ConfigSchema = strictObject({
 	),
 	apiKeys: pipe(
 		strictObject({
+			sugi: optional(pipe(string(), description("sugi.moe的免费图床，本项目附赠"))),
 			tinyfish: optional(pipe(string(), description("TinyFish的免费联网搜索"))),
 			sensenova: optional(pipe(string(), description("商汤日日新的免费文生图"))),
 		}),

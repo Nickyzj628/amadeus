@@ -142,7 +142,7 @@ export const onebotToOpenAI = async (
 				}),
 			);
 		}
-		// 音频：转成wav -> 转成base64 / 上传到WebDAV、转译成自然语言
+		// 音频：转成wav -> 转成base64/自然语言
 		else if (isAudioSegment(segment)) {
 			audioItems.push(
 				await stringifyAudioSegment(segment, {
@@ -150,7 +150,7 @@ export const onebotToOpenAI = async (
 				}),
 			);
 		}
-		// 视频：上传到WebDAV -> 转译成自然语言
+		// 视频：上传到图床 -> 转译成自然语言
 		else if (isVideoSegment(segment)) {
 			videoItems.push(await stringifyVideoSegment(segment));
 		}

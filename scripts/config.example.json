@@ -20,6 +20,7 @@
 		}
 	],
 	"apiKeys": {
+		"sugi": "sugi_4GSeVy9s9NeDgeIMgN4uyG3IJl4OACdEtP_Nwd5L",
 		"tinyfish": "要使用本项目内置的tinyfish联网搜索，请填写，否则必须移除这一行",
 		"sensenova": "要使用本项目内置的商汤日日新文生图，请填写，否则必须移除这一行"
 	},

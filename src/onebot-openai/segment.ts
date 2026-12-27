@@ -1,6 +1,5 @@
 import { ensureAudioFormat } from "@/utils/ffmpeg";
 import { compressImage } from "@/utils/image";
-import { checkSameFileName, uploadToWebdav } from "@/utils/webdav";
 import {
 	type AudioSegment,
 	type ForwardSegment,
@@ -13,6 +12,7 @@ import { getForwardMessage, getMessage, getRecord } from "@/onebot/utils/http";
 import { logger, to } from "@nickyzj2023/utils";
 import { visionToText } from "../openai/utils/generate-content";
 import { readFile } from "node:fs/promises";
+import { uploadToSugi } from "@/utils/sugi";
 
 export const stringifyImageSegment = async (
 	segment: ImageSegment,
@@ -47,19 +47,26 @@ export const stringifyVideoSegment = async (segment: VideoSegment) => {
 	const fallbackItem = "（无法识别视频）";
 
 	// 1. 检查WebDav是否存在相同视频
-	let webdavUrl = filename ? await checkSameFileName(filename) : "";
-	if (!webdavUrl) {
-		// 2. 上传到WebDav
-		const [error, url] = await to(uploadToWebdav(tempUrl, { filename }));
-		if (error) {
-			logger(`上传视频失败：${error.message}`);
-			return fallbackItem;
-		}
-		webdavUrl = url;
+	// let webdavURL = filename ? await checkSameFileName(filename) : "";
+	// if (!webdavURL) {
+	// 	// 2. 上传到WebDav
+	// 	const [error, url] = await to(uploadToWebdav(tempUrl, { filename }));
+	// 	if (error) {
+	// 		logger(`上传视频失败：${error.message}`);
+	// 		return fallbackItem;
+	// 	}
+	// 	webdavURL = url;
+	// }
+
+	// 1. 上传到sugi.moe
+	const [error, remoteURL] = await to(uploadToSugi(tempUrl));
+	if (error) {
+		logger(`上传视频失败：${error.message}`);
+		return fallbackItem;
 	}
 
 	// 3. 使用多模态翻译后的视频描述
-	const [error3, text] = await to(visionToText(webdavUrl, "video"));
+	const [error3, text] = await to(visionToText(remoteURL, "video"));
 	if (error3) {
 		logger(`视频翻译失败：${error3.message}`);
 		return fallbackItem;
@@ -88,29 +95,31 @@ export const stringifyAudioSegment = async (
 		logger(`转换音频格式失败：${error2.message}`);
 		return fallbackItem;
 	}
-	filename = record.file_name;
+	// filename = record.file_name;
 
 	// 3. 检查WebDav是否存在相同音频
-	let webdavUrl = filename ? await checkSameFileName(filename) : "";
-	if (!webdavUrl) {
-		// 4. 上传到WebDav
-		const [error4, url] = await to(uploadToWebdav(record.file, { filename }));
-		if (error4) {
-			logger(`上传音频失败：${error4.message}`);
-			return fallbackItem;
-		}
-		webdavUrl = url;
-	}
+	// let webdavURL = filename ? await checkSameFileName(filename) : "";
+	// if (!webdavURL) {
+	// 	// 4. 上传到WebDav
+	// 	const [error4, url] = await to(uploadToWebdav(record.file, { filename }));
+	// 	if (error4) {
+	// 		logger(`上传音频失败：${error4.message}`);
+	// 		return fallbackItem;
+	// 	}
+	// 	webdavURL = url;
+	// }
+
+	// 此时已经确保record.file是本地wav文件了，直接拼成base64地址
+	const base64 = await readFile(record.file, "base64");
+	const base64URL = `data:audio/${format};base64,${base64}`;
 
 	// 5. 对于多模态，直接使用base64
 	if (options?.hasAudioModality) {
-		// 此时已经确保record.file是本地wav文件了，直接读
-		const base64 = await readFile(record.file, "base64");
-		return `data:audio/${format};base64,${base64}`;
+		return base64URL;
 	}
 
-	// 5. 使用多模态翻译后的音频描述
-	const [error5, text] = await to(visionToText(webdavUrl, "audio"));
+	// 5. 对于非多模态，使用其他多模态翻译后的音频描述
+	const [error5, text] = await to(visionToText(base64URL, "audio"));
 	if (error5) {
 		logger(`音频翻译失败：${error5.message}`);
 		return fallbackItem;
