@@ -1,12 +1,13 @@
 import config from "@/utils/config";
 import { compact, type Message } from "@nickyzj2023/ai";
-import { extractXmlTagContent, logger } from "@nickyzj2023/utils";
+import { extractXmlTagContent, hasXMLTag, logger } from "@nickyzj2023/utils";
 import { getSummarizePrompt } from "../../utils/prompt";
 import { modelRef } from "../utils/model";
 
 /**
  * 压缩{config.etc.summarizeNDay}天前的消息
  * @param messages 完整消息数组，会原地修改它
+ * @returns 压缩的消息数量
  */
 export const summarizeNDay = async (
 	messages: Message[],
@@ -36,10 +37,9 @@ export const summarizeNDay = async (
 	};
 
 	// 1.1 快速判断第一条含有time的消息，是否已经超过maxDate
-	const firstTimeMessage = messages.find(
-		(message) =>
-			typeof message.content === "string" && extractXmlTagContent(message.content, "time"),
-	);
+	const firstTimeMessage = messages.find((message) => {
+		return typeof message.content === "string" && hasXMLTag(message.content, "time");
+	});
 	if (!firstTimeMessage || !isLTEMaxDate(firstTimeMessage)) {
 		return;
 	}
@@ -58,6 +58,7 @@ export const summarizeNDay = async (
 		model: modelRef.current,
 		systemPrompt: getSummarizePrompt(),
 		beforeSummarize: options?.beforeSummarize,
+		maxTokens: config.etc.budgetOfSummary,
 	});
 
 	// 4. 整理上下文

@@ -90,7 +90,7 @@ export const startRelayServer = () => {
 			port: config.relay.port,
 		});
 	server.on("listening", () => {
-		logger("模型中转服务已启动", server.address());
+		logger("启动模型中转服务", server.address());
 	});
 	return server;
 };

@@ -49,7 +49,7 @@ app.post("/", async (c) => {
 
 	// 确保系统提示词没被吞
 	if (messages[0]?.role !== "system") {
-		logger(`${groupId}的系统提示词被吞了，最近写了什么操作上下文的代码？`);
+		logger(`${groupId}的系统提示词被吞了，最近写了什么操纵上下文的代码？`);
 		return c.body(null, 204);
 	}
 
@@ -138,7 +138,7 @@ const server = serve({
 	port: config.bot.onebotHttpPostPort,
 });
 server.on("listening", () => {
-	logger("OneBot HTTP POST服务已启动", server.address());
+	logger("启动OneBot HTTP POST服务：", server.address());
 });
 
 // 启动模型中转服务
