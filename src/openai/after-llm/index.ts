@@ -44,6 +44,7 @@ export const afterLLM = async (
 				return getSummarizePrompt();
 			},
 			beforeSummarize: collectMemories,
+			maxTokens: config.etc.budgetOfSummary,
 		},
 	}));
 };
