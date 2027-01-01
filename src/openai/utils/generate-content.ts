@@ -62,6 +62,7 @@ export const generateContent = async (
 	let usage: Usage | undefined;
 	let turn = 1;
 	let pass = false;
+	let fallbackModel: Model | undefined;
 	retry: while (!pass) {
 		for await (const e of runAgent(model, messages, {
 			stream: false,
@@ -90,11 +91,10 @@ export const generateContent = async (
 				}
 				case "error": {
 					// 在config.json里轮换相同模态的模型，然后重试
-					const fallbackModel = findNextModelByModality(model);
+					fallbackModel = findNextModelByModality(model);
 					if (fallbackModel) {
 						logger(`${model.model}不可用，已轮换为${fallbackModel.model}（${e.message}）`);
 						model = fallbackModel;
-						modelRef.current = fallbackModel;
 						continue retry;
 					}
 					// 实在没招了才抛异常
@@ -118,6 +118,15 @@ export const generateContent = async (
 		} else {
 			pass = true;
 		}
+	}
+	
+	// 如果回复期间轮换过模型，则推一条system-reminder
+	if (fallbackModel && model !== fallbackModel) {
+		modelRef.current = fallbackModel;
+		messages.push({
+			role: "user",
+			content: createXMLText("system-reminder", `当前使用的模型：${fallbackModel.model}`)
+		});
 	}
 
 	// 打印对话数据
