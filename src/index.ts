@@ -1,6 +1,6 @@
 import { serve } from "@hono/node-server";
 import type { Usage } from "@nickyzj2023/ai";
-import { extractErrorMessage, logger, to } from "@nickyzj2023/utils";
+import { extractErrorMessage, logger, randomInt, to } from "@nickyzj2023/utils";
 import { setupSystemProxy } from "@nickyzj2023/utils/node";
 import { Hono } from "hono";
 import { safeParse } from "valibot";
@@ -80,7 +80,7 @@ app.post("/", async (c) => {
 			messages.push(...currentMessages);
 
 			// 拦截不是@自己的消息，也有极小概率放行
-			const allowPassive = Math.random() <= config.etc.replyProbabilityNotAt;
+			const allowPassive = randomInt(0, 999_999, true) < config.etc.replyProbabilityNotAt * 1_000_000;
 			if (!isAtSelf && !allowPassive) {
 				throw new Error();
 			}

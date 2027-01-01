@@ -11,11 +11,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.13",
+    "@hono/node-server": "^2.2.0",
     "@nickyzj2023/ai": "^1.7.8",
     "@nickyzj2023/utils": "^1.1.1",
     "gifsicle": "^7.0.1",
-    "hono": "^5.0.3",
+    "hono": "^5.0.6",
     "sharp": "^0.35.6",
     "valibot": "^1.6.0"
   },
@@ -23,7 +23,7 @@
     "@types/gifsicle": "^5.2.2",
     "@types/node": "^26.6.12",
     "@valibot/to-json-schema": "^1.8.1",
-    "tsdown": "^0.23.10",
+    "tsdown": "^0.23.12",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   }
