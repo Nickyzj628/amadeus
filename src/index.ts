@@ -16,11 +16,18 @@ import { startRelayServer } from "./relay";
 import { GroupMessageEventSchema, isAtSelfSegment } from "./schemas/http-post";
 import { startBiliLiveTimer } from "./utils/bililive";
 import config, { checkRequiredConfig } from "./utils/config";
+import { webuiApp } from "./webui";
 
 checkRequiredConfig();
 setupSystemProxy();
 
 const app = new Hono();
+
+// 挂载WebUI配置页面：http://127.0.0.1:{config.bot.onebotHttpPostPort}/webui
+app.get("/webui/", (c) => {
+	return c.redirect("/webui");
+});
+app.route("/webui", webuiApp);
 
 // 在POST 127.0.0.1:{config.bot.onebotHttpPostPort}接收OneBot协议端的消息
 app.post("/", async (c) => {
@@ -139,6 +146,7 @@ const server = serve({
 });
 server.on("listening", () => {
 	logger("启动OneBot HTTP POST服务：", server.address());
+	logger("启动本地WebUI：", `http://127.0.0.1:${config.bot.onebotHttpPostPort}/webui`);
 });
 
 // 启动模型中转服务

@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.2.0",
+    "@knadh/oat": "^1.1.1",
     "@nickyzj2023/ai": "^1.7.8",
     "@nickyzj2023/utils": "^1.1.1",
     "gifsicle": "^7.0.1",

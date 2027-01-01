@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { safeParse } from "valibot";
 import { type Config, ConfigSchema } from "../schemas/config";
 
-const CONFIG_PATH = resolve("dist/config.json");
+export const CONFIG_PATH = resolve("dist/config.json");
 
 const loadConfig = (): Config => {
 	// 读不到文件基本就是忘了把模板改名

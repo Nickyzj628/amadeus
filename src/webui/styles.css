@@ -1,0 +1,203 @@
+/* 基于Oat（@knadh/oat）的轻量补充样式 */
+:root {
+	--font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+	--sidebar-width: 14rem;
+}
+
+body {
+	margin: 0;
+	-webkit-font-smoothing: antialiased;
+}
+
+.mono {
+	font-family: var(--font-mono);
+}
+
+input[type="number"],
+.tabular {
+	font-variant-numeric: tabular-nums;
+}
+
+.page-wrap {
+	max-width: 860px;
+	margin-inline: auto;
+	padding: var(--space-6);
+}
+
+.brand-mark {
+	width: 1.75rem;
+	height: 1.75rem;
+	border-radius: var(--radius-medium);
+	background: var(--primary);
+	color: var(--primary-foreground);
+	display: inline-grid;
+	place-items: center;
+	font-weight: var(--font-semibold);
+	font-size: var(--text-7);
+	flex-shrink: 0;
+}
+
+.topnav-path {
+	font-family: var(--font-mono);
+	font-size: var(--text-8);
+	color: var(--muted-foreground);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.topnav-spacer {
+	flex: 1;
+	min-width: 0;
+}
+
+.sidebar-count {
+	margin-inline-start: auto;
+	font-variant-numeric: tabular-nums;
+}
+
+aside[data-sidebar] > nav a {
+	cursor: pointer;
+	align-items: center;
+	text-decoration: none;
+}
+
+aside[data-sidebar] > nav a svg,
+button svg {
+	width: 1rem;
+	height: 1rem;
+	flex-shrink: 0;
+}
+
+.nav-sep {
+	height: 1px;
+	background: var(--border);
+	margin: var(--space-2) var(--space-3);
+}
+
+.section-title {
+	margin: 0;
+	font-size: var(--text-3);
+	text-wrap: balance;
+}
+
+.section-desc {
+	margin: var(--space-1) 0 0;
+	color: var(--muted-foreground);
+	font-size: var(--text-7);
+	text-wrap: pretty;
+}
+
+.card-flush {
+	padding: 0;
+	overflow: hidden;
+}
+
+.card-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	padding: var(--space-3) var(--space-4);
+	background: var(--faint);
+	border-bottom: 1px solid var(--border);
+}
+
+.card-body {
+	padding: var(--space-5);
+}
+
+.field-label-row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-2);
+}
+
+.field-key {
+	font-family: var(--font-mono);
+	font-size: var(--text-8);
+	font-weight: var(--font-normal);
+	color: var(--muted-foreground);
+}
+
+.card [data-field]:last-child {
+	margin-block-end: 0;
+}
+
+.row {
+	--grid-gap: var(--space-4);
+}
+
+.row [data-field] {
+	margin-block-end: 0;
+}
+
+.switch-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+}
+
+.switch-row .switch-title {
+	font-size: var(--text-7);
+	font-weight: var(--font-medium);
+}
+
+.divider {
+	border: 0;
+	border-top: 1px solid var(--border);
+	margin: var(--space-4) 0;
+}
+
+.raw-editor {
+	min-height: 520px;
+	font-family: var(--font-mono);
+	font-size: var(--text-8);
+	line-height: 1.6;
+	tab-size: 2;
+}
+
+.empty-box {
+	padding: var(--space-10) var(--space-6);
+	text-align: center;
+	color: var(--muted-foreground);
+	border: 1px dashed var(--border);
+	border-radius: var(--radius-medium);
+	font-size: var(--text-7);
+}
+
+.alert-body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+}
+
+.alert-body ul {
+	margin: 0;
+	padding-inline-start: var(--space-5);
+}
+
+fieldset.group {
+	margin-block-start: var(--space-1);
+	margin-block-end: 0;
+}
+
+details.extra-details {
+	margin-block-start: var(--space-4);
+}
+
+details.extra-details summary {
+	padding: var(--space-3) var(--space-4);
+	font-size: var(--text-7);
+}
+
+@media (max-width: 768px) {
+	.page-wrap {
+		padding: var(--space-4);
+	}
+	.topnav-path {
+		display: none;
+	}
+}

@@ -6,6 +6,8 @@
     "moduleDetection": "force",
     "allowJs": true,
     "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "jsxImportSource": "hono/jsx",
     "verbatimModuleSyntax": true,
     "noEmit": false,
     "declaration": true,
