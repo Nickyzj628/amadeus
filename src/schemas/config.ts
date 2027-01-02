@@ -90,6 +90,16 @@ export const ConfigSchema = strictObject({
 		record(string(), McpServerSchema),
 		description("远程MCP工具（可选），键名随便取，值是单个MCP服务配置"),
 	),
+	webui: optional(
+		pipe(
+			strictObject({
+				enabled: optional(
+					pipe(boolean(), description("是否开放本地WebUI接口，默认true，设为false时关闭/webui页面")),
+				),
+			}),
+			description("本地WebUI配置（可选）"),
+		),
+	),
 	brec: optional(
 		pipe(
 			strictObject({

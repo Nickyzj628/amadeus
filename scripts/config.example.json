@@ -25,6 +25,9 @@
 		"sensenova": "要使用本项目内置的商汤日日新文生图，请填写，否则必须移除这一行"
 	},
 	"mcpServers": {},
+	"webui": {
+		"enabled": true
+	},
 	"brec": {
 		"enabled": false,
 		"uids": [63231, 433351, 1340190821],
