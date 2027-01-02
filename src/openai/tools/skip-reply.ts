@@ -2,7 +2,7 @@ import { defineTool } from "@nickyzj2023/ai";
 
 export default defineTool(
 	"skip_reply",
-	"不回复消息，调用后不会向用户输出任何内容。你应该在什么时候调用：\n- 用户主动要求终止对话时",
+	"不回复消息，调用后不会向用户输出任何内容。你应该在什么时候调用：\n- 用户主动要求结束对话时\n- 轮到你发言，但你没被@且完全插不上话时",
 	{
 		reason: {
 			type: "string",
