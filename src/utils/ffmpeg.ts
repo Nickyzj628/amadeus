@@ -1,9 +1,9 @@
-import config from "@/utils/config";
 import type { GetRecordResponse } from "@/schemas/http";
+import { existsSync } from "node:fs";
 import { readFile, stat, unlink, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
-import { extname, join } from "node:path";
+import { extname, join, resolve } from "node:path";
 import { checkUrlType, generateUUID, splitFilename } from "./util";
 
 /** decodeAudioToFmt的返回值 */
@@ -24,23 +24,40 @@ type FfmpegAddon = {
 	) => Promise<DecodeAudioResult>;
 };
 
+let addon: FfmpegAddon | null = null;
+let addonPath: string | undefined;
+
+/** 按模块位置定位内置的ffmpegAddon原生模块，不依赖启动时的工作目录 */
+const getAddonPath = () => {
+	if (addonPath) {
+		return addonPath;
+	}
+
+	const candidates = [
+		// 生产环境：dist/index.mjs所在目录下的native
+		resolve(import.meta.dirname, "native", "ffmpegAddon.win32.x64.node"),
+		// 开发环境：src/utils/ffmpeg.ts往上找到src/native
+		resolve(import.meta.dirname, "../native", "ffmpegAddon.win32.x64.node"),
+	];
+	const found = candidates.find((path) => existsSync(path));
+	if (!found) {
+		throw new Error(`找不到ffmpegAddon原生模块，无法进行音频转码，已尝试：${candidates.join("、")}`);
+	}
+	addonPath = found;
+	return found;
+};
+
 /** 懒加载本地ffmpegAddon原生模块 */
 const getAddon = () => {
 	if (addon) {
 		return addon;
 	}
 
-	const path = config.etc.ffmpegPath;
-	if (!path) {
-		throw new Error("未配置etc.ffmpegPath，无法进行音频转码");
-	}
-
 	// 原生模块只能用CommonJS的require加载
 	const require = createRequire(import.meta.url);
-	addon = require(path) as FfmpegAddon;
+	addon = require(getAddonPath()) as FfmpegAddon;
 	return addon;
 };
-let addon: FfmpegAddon | null = null;
 
 /**
  * 用FFmpeg确保音频格式

@@ -26,6 +26,10 @@ export default defineConfig([
 				from: "node_modules/@knadh/oat/oat.min.js",
 				to: "dist/webui",
 			},
+			{
+				from: "src/native/ffmpegAddon.win32.x64.node",
+				to: "dist/native",
+			},
 			{ from: "scripts/config.example.json" },
 		],
 	},

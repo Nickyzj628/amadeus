@@ -26,7 +26,7 @@ if (webuiEnabled) {
 // 挂载OneBot HTTP POST路由
 app.route("/", onebotApp);
 
-// 启动OneBot HTTP POST服务器
+// 启动OneBot HTTP POST服务
 const server = serve({
 	fetch: app.fetch,
 	port: config.bot.onebotHttpPostPort,

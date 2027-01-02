@@ -122,26 +122,6 @@ export const EtcTab: FC<TabCommonProps> = ({ config, desc, globalError, issues, 
 							}}
 						/>
 					</Field>
-					<Field label="ffmpegAddon路径" fieldKey="ffmpegPath" hint={desc(["etc", "ffmpegPath"])}>
-						<input
-							class="mono"
-							type="text"
-							value={etc.ffmpegPath ?? ""}
-							placeholder="留空则跳过语音转码"
-							onInput={(e) => {
-								const val = (e.currentTarget as HTMLInputElement).value;
-								updateConfig((draft) => {
-									if (!val) {
-										delete draft.etc.ffmpegPath;
-									} else {
-										draft.etc.ffmpegPath = val;
-									}
-									return draft;
-								});
-								return;
-							}}
-						/>
-					</Field>
 				</div>
 			</div>
 		</div>

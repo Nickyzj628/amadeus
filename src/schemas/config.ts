@@ -201,14 +201,6 @@ export const ConfigSchema = strictObject({
 				minValue(1),
 				description("确定回复前和模型的最大往返次数"),
 			),
-			ffmpegPath: optional(
-				pipe(
-					string(),
-					description(
-						"本地ffmpegAddon原生模块（.node）的路径，用于把amr等语音转成wav，不填则跳过转码",
-					),
-				),
-			),
 		}),
 		description("一些优化体验的杂项（建议默认）"),
 	),
