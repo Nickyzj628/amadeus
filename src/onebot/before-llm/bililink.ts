@@ -1,6 +1,6 @@
 import { fetcher, getRealURL, logger } from "@nickyzj2023/utils";
 import { parse } from "valibot";
-import { queryRoomInfo } from "@/utils/bililive";
+import { queryRoomInfo } from "@/bililive";
 import type { RoomInfo } from "@/schemas/bili";
 import { type GetVideoDetail, GetVideoDetailSchema } from "@/schemas/bili";
 import { formatNumberCompact } from "@/utils/util";

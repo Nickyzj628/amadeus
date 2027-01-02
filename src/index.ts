@@ -5,7 +5,7 @@ import { Hono } from "hono";
 import { onebotApp } from "./onebot";
 import { saveMessages } from "./openai/utils/messages";
 import { startRelayServer } from "./relay";
-import { startBiliLiveTimer } from "./utils/bililive";
+import { startBiliLiveTimer } from "./bililive";
 import config, { checkRequiredConfig } from "./utils/config";
 import { webuiApp } from "./webui";
 
@@ -14,7 +14,7 @@ setupSystemProxy();
 
 const app = new Hono();
 
-// 挂载WebUI配置页面：http://127.0.0.1:{config.bot.onebotHttpPostPort}/webui
+// 挂载WebUI配置页面
 const webuiEnabled = config.webui?.enabled ?? true;
 if (webuiEnabled) {
 	app.get("/webui/", (c) => {
@@ -41,7 +41,7 @@ server.on("listening", () => {
 // 启动模型中转服务
 const relayServer = startRelayServer();
 
-// 启动B站直播推送
+// 启动B站直播推送服务
 const stopBiliLiveTimer = startBiliLiveTimer();
 
 // 优雅退出程序
