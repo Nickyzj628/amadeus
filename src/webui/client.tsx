@@ -348,7 +348,7 @@ const App: FC = () => {
 					</IconBase>
 				</button>
 				<span class="brand-mark">A</span>
-				<strong>amadeus</strong>
+				<strong>Amadeus</strong>
 				<span class="badge" data-variant={statusVariant}>
 					{statusText}
 				</span>
@@ -409,7 +409,7 @@ const App: FC = () => {
 			<aside data-sidebar>
 				<div data-sidebar-header>
 					<span class="brand-mark">A</span>
-					<strong>amadeus</strong>
+					<strong>Amadeus</strong>
 				</div>
 				<nav aria-label="配置分类">
 					<ul>

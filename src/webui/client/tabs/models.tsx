@@ -66,80 +66,83 @@ export const ModelsTab: FC<ModelsTabProps> = ({
 					});
 				};
 				return (
-					<article class="card card-flush" key={`model-${idx}`}>
-						<header class="card-head">
-							<div class="hstack gap-2">
+					<details class="card card-flush model-accordion" key={`model-${idx}`}>
+						<summary class="card-head">
+							<div class="hstack gap-2 model-accordion-head">
 								<span class="badge outline tabular">#{idx + 1}</span>
 								<strong>{title}</strong>
+								<div class="hstack gap-1 model-accordion-actions">
+									<button
+										type="button"
+										class="ghost small icon"
+										title="上移"
+										disabled={idx === 0}
+										onClick={(e) => {
+											e.preventDefault();
+											updateConfig((draft) => {
+												const prev = draft.models[idx - 1];
+												const cur = draft.models[idx];
+												if (prev && cur) {
+													draft.models[idx - 1] = cur;
+													draft.models[idx] = prev;
+												}
+												return draft;
+											});
+											return;
+										}}
+									>
+										<IconBase>
+											<path d="m18 15-6-6-6 6" />
+										</IconBase>
+									</button>
+									<button
+										type="button"
+										class="ghost small icon"
+										title="下移"
+										disabled={idx === config.models.length - 1}
+										onClick={(e) => {
+											e.preventDefault();
+											updateConfig((draft) => {
+												const next = draft.models[idx + 1];
+												const cur = draft.models[idx];
+												if (next && cur) {
+													draft.models[idx + 1] = cur;
+													draft.models[idx] = next;
+												}
+												return draft;
+											});
+											return;
+										}}
+									>
+										<IconBase>
+											<path d="m6 9 6 6 6-6" />
+										</IconBase>
+									</button>
+									<button
+										type="button"
+										class="ghost small icon"
+										data-variant="danger"
+										title="删除"
+										disabled={config.models.length <= 1}
+										onClick={(e) => {
+											e.preventDefault();
+											updateConfig((draft) => {
+												draft.models.splice(idx, 1);
+												return draft;
+											});
+											onJsonError(`model-extra-${idx}`, null);
+											return;
+										}}
+									>
+										<IconBase>
+											<path d="M3 6h18" />
+											<path d="M8 6V4h8v2" />
+											<path d="M19 6l-1 14H6L5 6" />
+										</IconBase>
+									</button>
+								</div>
 							</div>
-							<div class="hstack gap-1">
-								<button
-									type="button"
-									class="ghost small icon"
-									title="上移"
-									disabled={idx === 0}
-									onClick={() => {
-										updateConfig((draft) => {
-											const prev = draft.models[idx - 1];
-											const cur = draft.models[idx];
-											if (prev && cur) {
-												draft.models[idx - 1] = cur;
-												draft.models[idx] = prev;
-											}
-											return draft;
-										});
-										return;
-									}}
-								>
-									<IconBase>
-										<path d="m18 15-6-6-6 6" />
-									</IconBase>
-								</button>
-								<button
-									type="button"
-									class="ghost small icon"
-									title="下移"
-									disabled={idx === config.models.length - 1}
-									onClick={() => {
-										updateConfig((draft) => {
-											const next = draft.models[idx + 1];
-											const cur = draft.models[idx];
-											if (next && cur) {
-												draft.models[idx + 1] = cur;
-												draft.models[idx] = next;
-											}
-											return draft;
-										});
-										return;
-									}}
-								>
-									<IconBase>
-										<path d="m6 9 6 6 6-6" />
-									</IconBase>
-								</button>
-								<button
-									type="button"
-									class="ghost small icon"
-									data-variant="danger"
-									title="删除"
-									disabled={config.models.length <= 1}
-									onClick={() => {
-										updateConfig((draft) => {
-											draft.models.splice(idx, 1);
-											return draft;
-										});
-										onJsonError(`model-extra-${idx}`, null);
-										return;
-									}}
-								>
-									<IconBase>
-										<path d="M3 6h18" />
-										<path d="M8 6V4h8v2" />
-										<path d="M19 6l-1 14H6L5 6" />
-									</IconBase>
-								</button>
-							</div>
-						</header>
+						</summary>
 						<div class="card-body">
 							<div class="row">
 								<Field
@@ -293,7 +296,7 @@ export const ModelsTab: FC<ModelsTabProps> = ({
 								}}
 							/>
 						</div>
-					</article>
+					</details>
 				);
 			})}
 		</div>

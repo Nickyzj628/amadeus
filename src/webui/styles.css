@@ -193,6 +193,48 @@ details.extra-details summary {
 	font-size: var(--text-7);
 }
 
+.model-accordion > summary {
+	border-bottom: 0;
+}
+
+.model-accordion[open] > summary {
+	border-bottom: 1px solid var(--border);
+}
+
+.model-accordion > summary:hover {
+	background-color: var(--muted);
+}
+
+.model-accordion-head {
+	flex: 1;
+	min-width: 0;
+}
+
+.model-accordion-head strong {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.model-accordion-actions {
+	margin-inline-start: auto;
+}
+
+.model-accordion > .card-body {
+	margin: 0;
+}
+
+.model-accordion + .model-accordion {
+	margin-top: 0;
+	border-start-start-radius: var(--radius-medium);
+	border-start-end-radius: var(--radius-medium);
+}
+
+.model-accordion:has(+ .model-accordion) {
+	border-end-start-radius: var(--radius-medium);
+	border-end-end-radius: var(--radius-medium);
+}
+
 @media (max-width: 768px) {
 	.page-wrap {
 		padding: var(--space-4);
