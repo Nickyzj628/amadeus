@@ -66,6 +66,7 @@ const NUMERIC_FIELDS: Array<{
 	{ key: "NDayToSummarize", label: "自动压缩N天前消息", min: 1 },
 	{ key: "budgetOfUserMemory", label: "用户记忆最长字数", min: 1 },
 	{ key: "maxTurnsToReply", label: "最大模型往返次数", min: 1 },
+	{ key: "budgetOfMissedMessages", label: "补齐缺失消息预算", min: 1 },
 ];
 
 export const EtcTab: FC<TabCommonProps> = ({ config, desc, globalError, issues, updateConfig }) => {

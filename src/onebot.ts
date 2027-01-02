@@ -37,7 +37,7 @@ onebotApp.post("/", async (c) => {
 
 	// 读取群聊消息
 	const { group_id: groupId, user_id: userId } = e;
-	const messages = await loadMessages(groupId);
+	const messages = await loadMessages(groupId, e.message_id);
 	const isAtSelf = e.message.some(isAtSelfSegment);
 
 	// 确保系统提示词没被吞

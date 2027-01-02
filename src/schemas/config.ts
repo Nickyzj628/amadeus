@@ -201,6 +201,15 @@ export const ConfigSchema = strictObject({
 				minValue(1),
 				description("确定回复前和模型的最大往返次数"),
 			),
+			budgetOfMissedMessages: optional(
+				pipe(
+					number(),
+					integer(),
+					minValue(1),
+					description("从本地恢复群消息时，请求协议端补齐停机期间缺失消息的最大token数，默认10000"),
+				),
+				10_000,
+			),
 		}),
 		description("一些优化体验的杂项（建议默认）"),
 	),
