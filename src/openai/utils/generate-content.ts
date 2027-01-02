@@ -121,7 +121,7 @@ export const generateContent = async (
 	}
 	
 	// 如果回复期间轮换过模型，则推一条system-reminder
-	if (fallbackModel && model !== fallbackModel) {
+	if (fallbackModel && modelRef.current !== fallbackModel) {
 		modelRef.current = fallbackModel;
 		messages.push({
 			role: "user",
